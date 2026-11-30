@@ -79,7 +79,7 @@ public class MSAList {
     return msaTitle;
   }
 
-  public ArrayList<MSA> getMSAFavorites(String title){
+  public ArrayList<MSA> getMSAFavorites(){
     ArrayList<MSA> msaFavorite = new ArrayList<>();
     for(MSA msa : msas){
       if(msa.isFavorite()){
