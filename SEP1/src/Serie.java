@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-public class Serie extends MSA
+public abstract class Serie extends MSA
 {
   private ArrayList<Season> seasons;
   private static final int DEFAULT_NUMBER_OF_SEASONS = 1;

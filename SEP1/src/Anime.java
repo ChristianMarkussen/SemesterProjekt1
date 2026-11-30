@@ -7,7 +7,7 @@ public class Anime extends Serie
     super(title);
   }
 
-  public String getType()
+  @Override public String getType()
   {
     return type;
   }
