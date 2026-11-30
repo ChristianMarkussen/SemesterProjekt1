@@ -35,13 +35,13 @@ public class MSAList {
     //Comparator.comparing(type) er den type den compare mellem fx her er det int
     //(MSA::getReleaseYear) herinde kalder man metoden fra MSA som den henter værdier med og compare dem i listen newestReleaseYear
     //
-    newestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear));
+    newestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear).reversed());
     return newestReleaseYear;
   }
 
   public ArrayList<MSA> sortByOldestReleaseYear(){
     ArrayList<MSA> oldestReleaseYear = new ArrayList<>(msas);
-    oldestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear).reversed());
+    oldestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear));
     return oldestReleaseYear;
   }
 

@@ -42,7 +42,13 @@ public abstract class MSA
     setPinned(isPinned);
     setProductionStudio(productionStudio);
 
-    this.dateAdded = LocalDate.now();
+    if(dateAdded == null){
+      this.dateAdded = LocalDate.now();
+    }
+    else{
+      setDateAdded(dateAdded);
+    }
+
     
     this.directors = new ArrayList<>();
     this.actors = new ArrayList<>();
