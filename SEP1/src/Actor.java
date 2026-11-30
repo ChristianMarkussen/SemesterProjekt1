@@ -3,11 +3,6 @@ public class Actor
   private String name;
   private ActorType actorType;
 
-  enum ActorType
-  {
-    Actor, voiceActor,
-  }
-
   public Actor(String name, ActorType actorType)
   {
     setName(name);
