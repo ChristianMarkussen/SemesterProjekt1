@@ -28,5 +28,4 @@ public class Director
     Director other = (Director) obj;
     return name.equals(other.name);
   }
-
 }
