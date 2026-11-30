@@ -2,7 +2,7 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
 
-public abstract class MSA
+public abstract class MSA implements Comparable<MSA>
 {
   private String title;
   private int rating;
@@ -130,10 +130,6 @@ public abstract class MSA
     return isPinned;
   }
 
-  public LocalDate getDateAdded(){
-    return dateAdded;
-  }
-
   public void addActor(Actor actor){
     if (actor == null){
       throw new IllegalArgumentException("Actor cannot be null");
@@ -191,5 +187,15 @@ public abstract class MSA
   }
   public void addGenre(Genre genre){
     genres.add(genre);
+  }
+  public void removeGenre(Genre genre){
+    genres.remove(genre);
+  }
+  public ArrayList<Genre> getGenres(){
+    return new ArrayList<>(genres);
+  }
+
+  public LocalDate getDateAdded(){
+    return dateAdded;
   }
 }
