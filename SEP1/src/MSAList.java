@@ -130,6 +130,10 @@ public class MSAList {
     return msas.size();
   }
 
+  public ArrayList<MSA> getMSAs(){
+    return msas;
+  }
+
   public ArrayList<MSA> getMSAByMovies(){
     ArrayList<MSA> msaMovies = new ArrayList<>();
     for(MSA msa : msas){

@@ -42,12 +42,12 @@ public class Oversigt
 
     public void addMSA(MSA msa)
     {
-        msaList.add(msa);
+        msaList.addMSA(msa);
     }
 
     public void removeMSA(MSA msa)
     {
-        msaList.remove(msa);
+        msaList.removeMSA(msa);
     }
 
 
