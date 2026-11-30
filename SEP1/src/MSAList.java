@@ -32,13 +32,16 @@ public class MSAList {
 
   public ArrayList<MSA> sortByNewestReleaseYear(){
     ArrayList<MSA> newestReleaseYear = new ArrayList<>(msas);
-    newestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear).reversed());
+    //Comparator.comparing(type) er den type den compare mellem fx her er det int
+    //(MSA::getReleaseYear) herinde kalder man metoden fra MSA som den henter værdier med og compare dem i listen newestReleaseYear
+    //
+    newestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear));
     return newestReleaseYear;
   }
 
   public ArrayList<MSA> sortByOldestReleaseYear(){
     ArrayList<MSA> oldestReleaseYear = new ArrayList<>(msas);
-    oldestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear));
+    oldestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear).reversed());
     return oldestReleaseYear;
   }
 
@@ -54,15 +57,15 @@ public class MSAList {
     return oldestAdded;
   }
 
-  public ArrayList<MSA> HighestRating(){
+  public ArrayList<MSA> sortByHighestRating(){
     ArrayList<MSA> highestRating = new ArrayList<>(msas);
-    highestRating.sort(Comparator.comparingInt(MSA::getRating));
+    highestRating.sort(Comparator.comparingInt(MSA::getRating).reversed());
     return highestRating;
   }
 
-  public ArrayList<MSA> LowestRating(){
+  public ArrayList<MSA> sortByLowestRating(){
     ArrayList<MSA> lowestRating = new ArrayList<>(msas);
-    lowestRating.sort(Comparator.comparingInt(MSA::getRating).reversed());
+    lowestRating.sort(Comparator.comparingInt(MSA::getRating));
     return lowestRating;
   }
 
@@ -156,8 +159,5 @@ public class MSAList {
     }
     return msaAnime;
   }
-
-
-
 }
 
