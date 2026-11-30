@@ -68,9 +68,9 @@ public class MSAList {
 
   public ArrayList<MSA> getMSAByTitle(String title){
     ArrayList<MSA> msaTitle = new ArrayList<>();
-    for(int i = 0; i < msas.size(); i++){
-      if(msas.get(i).getTitle().contains(title)){
-        msaTitle.add(msas.get(i));
+    for(MSA msa : msas){
+      if(msa.getTitle().contains(title)){
+        msaTitle.add(msa);
       }
     }
     return msaTitle;
@@ -78,9 +78,9 @@ public class MSAList {
 
   public ArrayList<MSA> getMSAFavorites(String title){
     ArrayList<MSA> msaFavorite = new ArrayList<>();
-    for(int i = 0; i < msas.size(); i++){
-      if(msas.get(i).isFavorite()){
-        msaFavorite.add(msas.get(i));
+    for(MSA msa : msas){
+      if(msa.isFavorite()){
+        msaFavorite.add(msa);
       }
     }
     return msaFavorite;
@@ -88,9 +88,9 @@ public class MSAList {
 
   public ArrayList<MSA> getMSABYGenre(Genre genre){
     ArrayList<MSA> msaGenre = new ArrayList<>();
-    for(int i = 0; i < msas.size(); i++){
-      if(msas.get(i).getGenres().contains(genre)){
-        msaGenre.add(msas.get(i));
+    for(MSA msa : msas){
+      if(msa.getGenres().contains(genre)){
+        msaGenre.add(msa);
       }
     }
     return msaGenre;
@@ -98,9 +98,9 @@ public class MSAList {
 
   public ArrayList<MSA> getMSAByWatched(){
     ArrayList<MSA> msaWatched = new ArrayList<>();
-    for(int i = 0; i < msas.size(); i++){
-      if(msas.get(i).getWatchStatus().equals(WatchStatus.hasWatched)){
-        msaWatched.add(msas.get(i));
+    for(MSA msa : msas){
+      if(msa.getWatchStatus().equals(WatchStatus.hasWatched)){
+        msaWatched.add(msa);
       }
     }
     return msaWatched;
