@@ -2,7 +2,7 @@ import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
 
-public abstract class MSA implements Comparable<MSA>
+public abstract class MSA
 {
   private String title;
   private int rating;
@@ -28,6 +28,7 @@ public abstract class MSA implements Comparable<MSA>
     this.directors = new ArrayList<>();
     this.actors = new ArrayList<>();
     this.genres = new ArrayList<>();
+    this.dateAdded = LocalDate.now();
   }
 
   public MSA(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, LocalDate dateAdded, ProductionStudio productionStudio){
@@ -197,5 +198,21 @@ public abstract class MSA implements Comparable<MSA>
 
   public LocalDate getDateAdded(){
     return dateAdded;
+  }
+  public void setDateAdded(LocalDate date){
+    this.dateAdded = date;
+  }
+  public boolean isAddedBefore(LocalDate date){
+    if (date == null){
+      throw new IllegalArgumentException("Date cannot be null");
+    }
+    return dateAdded.isBefore(date);
+  }
+  @Override public boolean equals(Object obj){
+    if (obj == null || getClass() != obj.getClass()){
+      return false;
+    }
+    MSA other = (MSA)obj;
+    return title.equals(other.title) && rating == other.rating && description.equals(other.description) && comment.equals(other.comment) && releaseYear == other.releaseYear && favorite == other.favorite && watchStatus == other.watchStatus && isPinned == other.isPinned && dateAdded == other.dateAdded && actors == other.actors && directors == other.directors && genres == other.genres && productionStudio.equals(other.productionStudio);
   }
 }
