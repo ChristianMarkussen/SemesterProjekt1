@@ -2,8 +2,8 @@ public class Anime extends Serie
 {
   private static final String type = "Anime";
 
-  public Anime(){
-    super()
+  public Anime(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio ){
+    super(title,rating, description, comment, releaseYear, favorite, watchStatus, isPinned, productionStudio);
   }
 
   public Anime(String title)

@@ -11,6 +11,12 @@ public abstract class Serie extends MSA
     seasons = new ArrayList<>();
   }
 
+  public Serie(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio){
+    super(title, rating, description, comment, releaseYear, favorite, watchStatus, isPinned, productionStudio);
+    seasons = new ArrayList<>();
+  }
+
+
   public Season getSeason(int index)
   {
     return seasons.get(index);
