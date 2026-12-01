@@ -2,6 +2,10 @@ public class Anime extends Serie
 {
   private static final String type = "Anime";
 
+  public Anime(){
+    super()
+  }
+
   public Anime(String title)
   {
     super(title);
