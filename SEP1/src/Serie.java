@@ -9,6 +9,7 @@ public abstract class Serie extends MSA
   {
     super(title);
     seasons = new ArrayList<>();
+    addSeason(new Season(DEFAULT_NUMBER_OF_SEASONS, 20, 1));
   }
 
   public Serie(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio){
