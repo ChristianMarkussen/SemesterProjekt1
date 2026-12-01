@@ -8,7 +8,7 @@ public class Oversigt
     public Oversigt()
     {
         this.namedLists = new ArrayList<NamedList>();
-        this.msaList = new MSAList;
+        this.msaList = new MSAList();
 
         for (StandardListType type : StandardListType.values())
         {
