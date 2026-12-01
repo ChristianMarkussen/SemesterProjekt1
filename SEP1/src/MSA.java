@@ -28,10 +28,12 @@ public abstract class MSA
     this.directors = new ArrayList<>();
     this.actors = new ArrayList<>();
     this.genres = new ArrayList<>();
-    this.dateAdded = LocalDate.now();
+    if(dateAdded == null){
+      this.dateAdded = LocalDate.now();
+    }
   }
 
-  public MSA(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, LocalDate dateAdded, ProductionStudio productionStudio){
+  public MSA(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio){
     setTitle(title);
     setRating(rating);
     setDescription(description);
@@ -219,6 +221,6 @@ public abstract class MSA
       return false;
     }
     MSA other = (MSA)obj;
-    return title.equals(other.title) && rating == other.rating && description.equals(other.description) && comment.equals(other.comment) && releaseYear == other.releaseYear && favorite == other.favorite && watchStatus == other.watchStatus && isPinned == other.isPinned && dateAdded == other.dateAdded && actors == other.actors && directors == other.directors && genres == other.genres && productionStudio.equals(other.productionStudio);
+    return title.equals(other.title) && rating == other.rating && description.equals(other.description) && comment.equals(other.comment) && releaseYear == other.releaseYear && favorite == other.favorite && watchStatus == other.watchStatus && isPinned == other.isPinned && dateAdded.equals(other.dateAdded) && actors == other.actors && directors == other.directors && genres == other.genres && productionStudio.equals(other.productionStudio);
   }
 }
