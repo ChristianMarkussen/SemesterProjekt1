@@ -71,5 +71,11 @@ class MSATest
     assertTrue(cars.getDateAdded().isBefore(cars2.getDateAdded()));
 
     assertEquals("Very good movie",cars2.getDescription());
+    assertEquals(10,cars2.getRating());
+    assertEquals(2010,cars2.getReleaseYear());
+    assertEquals(LocalDate.of(2026,12,1),cars2.getDateAdded());
+    assertEquals("Cars",cars.getTitle());
+
+    assertThrows(IllegalArgumentException.class, () -> cars.setTitle(""));
   }
 }
