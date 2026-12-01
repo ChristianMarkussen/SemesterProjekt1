@@ -12,6 +12,5 @@ class MSATest
     assertEquals("1h, 40min",((Movie) cars).runtimeString());
     Actor RDJ = new Actor("RDJ",ActorType.Actor);
     cars.addActor(RDJ);
-    assertEquals();
   }
 }

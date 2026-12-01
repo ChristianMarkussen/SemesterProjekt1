@@ -7,6 +7,10 @@ public class Series extends Serie
     super(title);
   }
 
+  public Series(String title, ){
+    super(title, )
+  }
+
   @Override public String getType()
   {
     return type;
