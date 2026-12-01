@@ -17,6 +17,7 @@ class MSAListTest
         LocalDate.now(), new ProductionStudio("Wit Studio"));
     liste.addMSA(cars);
     assertEquals(cars, liste.getMSA(0));
+    assertEquals(60, liste.getMSA(0).getR);
   }
 
   //TESTER: removeMSA(msa), getSize
@@ -308,7 +309,36 @@ class MSAListTest
     assertTrue(liste.getMSA(2).equals(listMSAs.get(2)));
     assertTrue(liste.getMSA(3).equals(listMSAs.get(3)));
     assertTrue(liste.getMSA(4).equals(listMSAs.get(4)));
+  }
 
+  @Test void getMSAByMovies()
+  {
+    MSAList liste = new MSAList();
+    MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
+        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+    MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
+        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+    MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
+        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+    MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, true, WatchStatus.wantToWatch, true,
+        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+    MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
+        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+
+    liste.addMSA(cars);
+    liste.addMSA(cars2);
+    liste.addMSA(spiderMan4);
+    liste.addMSA(odessey);
+    liste.addMSA(homeAlone);
+
+    ArrayList<MSA> listMSAs = liste.getMSAs();
+
+    assertEquals(5, listMSAs.size());
+    assertTrue(liste.getMSA(0).equals(listMSAs.get(0)));
+    assertTrue(liste.getMSA(1).equals(listMSAs.get(1)));
+    assertTrue(liste.getMSA(2).equals(listMSAs.get(2)));
+    assertTrue(liste.getMSA(3).equals(listMSAs.get(3)));
+    assertTrue(liste.getMSA(4).equals(listMSAs.get(4)));
   }
 
 }
