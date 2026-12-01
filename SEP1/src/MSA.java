@@ -215,6 +215,17 @@ public abstract class MSA
       return false;
     }
     MSA other = (MSA)obj;
-    return title.equals(other.title) && rating == other.rating && description.equals(other.description) && comment.equals(other.comment) && releaseYear == other.releaseYear && favorite == other.favorite && watchStatus == other.watchStatus && isPinned == other.isPinned && dateAdded.equals(other.dateAdded) && actors.equals(other.actors) && directors.equals(other.directors) && genres.equals(other.genres) && Objects.equals(productionStudio, other.productionStudio);
-  }
+    return Objects.equals(title, other.title)
+        && rating == other.rating
+        && Objects.equals(description, other.description)
+        && Objects.equals(comment, other.comment)
+        && releaseYear == other.releaseYear
+        && favorite == other.favorite
+        && watchStatus == other.watchStatus
+        && isPinned == other.isPinned
+        && Objects.equals(dateAdded, other.dateAdded)
+        && actors.equals(other.actors)
+        && directors.equals(other.directors)
+        && genres.equals(other.genres)
+        && Objects.equals(productionStudio, other.productionStudio);}
 }

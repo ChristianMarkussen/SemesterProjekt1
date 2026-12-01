@@ -78,4 +78,31 @@ class MSATest
 
     assertThrows(IllegalArgumentException.class, () -> cars.setTitle(""));
   }
+  @Test void ratingBoundaries(){
+    MSA m = new Movie("test");
+    m.setRating(1);
+    assertEquals(1, m.getRating());
+    m.setRating(10);
+
+    assertEquals(10, m.getRating());
+
+    assertThrows(IllegalArgumentException.class, () -> m.setRating(0));
+    assertThrows(IllegalArgumentException.class, () -> m.setRating(11));
+  }
+
+  @Test void duplicateActorThrows(){
+    MSA cars = new Movie("test");
+    Actor RDJ = new Actor("RDJ", ActorType.Actor);
+    cars.addActor(RDJ);
+    assertThrows(IllegalArgumentException.class, () -> cars.addActor(RDJ));
+  }
+  @Test void getActorsReturnsCopy(){
+    MSA cars = new Movie("Cars");
+    cars.addActor(new Actor("RDJ", ActorType.Actor));
+    cars.getActors().clear();
+    assertEquals(1, cars.getActors().size());
+  }
+  @Test void equalsWithNullFields(){
+    assertEquals(new Movie("a"), new Movie("a"));
+  }
 }
