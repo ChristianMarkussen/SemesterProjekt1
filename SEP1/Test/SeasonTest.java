@@ -37,6 +37,20 @@ class SeasonTest
     setEpisode.setAvgRunTime(25);
     assertEquals(25, setEpisode.getAvgRunTime());
   }
+
+  @Test void throwSeasonNumber()
+  {
+    assertThrows(IllegalArgumentException.class, ()-> new Season(-2,800,15));
+  }
+  @Test void throwAvgRunTime()
+  {
+    assertThrows(IllegalArgumentException.class, ()-> new Season(2,-800,15));
+  }
+  @Test void throwEpisodes()
+  {
+    assertThrows(IllegalArgumentException.class, ()-> new Season(2,800,-15));
+  }
+
   @Test void equalsTest()
   {
     Season test1 = new Season(2, 800, 15);
