@@ -8,11 +8,14 @@ public class Oversigt
     public Oversigt()
     {
         this.namedLists = new ArrayList<NamedList>();
-        if(msaList == null)
+        this.msaList = new MSAList;
+
+        for (StandardListType type : StandardListType.values())
         {
-            throw new IllegalArgumentException("THROW THAT SHII");
+            StandardList standardList = new StandardList(type, msaList);
+            namedLists.add(standardList);
         }
-        this.msaList = msaList;
+
     }
 
     public void addList(NamedList name)
