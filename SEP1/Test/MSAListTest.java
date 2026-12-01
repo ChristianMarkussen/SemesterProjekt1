@@ -309,11 +309,12 @@ class MSAListTest
     ArrayList<MSA> listMSAs = liste.getMSAs();
 
     assertEquals(5, listMSAs.size());
-    assertTrue(liste.getMSA(0).equals(listMSAs.get(0)));
-    assertTrue(liste.getMSA(1).equals(listMSAs.get(1)));
-    assertTrue(liste.getMSA(2).equals(listMSAs.get(2)));
-    assertTrue(liste.getMSA(3).equals(listMSAs.get(3)));
+    assertTrue(liste.getMSA(1).equals(listMSAs.get(0)));
+    assertTrue(liste.getMSA(3).equals(listMSAs.get(1)));
+    assertTrue(liste.getMSA(0).equals(listMSAs.get(2)));
+    assertTrue(liste.getMSA(2).equals(listMSAs.get(3)));
     assertTrue(liste.getMSA(4).equals(listMSAs.get(4)));
+
   }
 
   //TESTER: getMSAByMovie(), getMSAByAnime(), getMSABySeries()
