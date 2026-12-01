@@ -39,7 +39,7 @@ public class Actor
 
   @Override public String toString()
   {
-    return "Name: " + getName() + "actorType: " + getActorType();
+    return getName() + ", " + getActorType();
   }
 
   @Override public boolean equals(Object obj)
