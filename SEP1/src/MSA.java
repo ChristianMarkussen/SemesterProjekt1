@@ -1,6 +1,7 @@
 import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
+import java.util.Objects;
 
 public abstract class MSA
 {
@@ -221,6 +222,6 @@ public abstract class MSA
       return false;
     }
     MSA other = (MSA)obj;
-    return title.equals(other.title) && rating == other.rating && description.equals(other.description) && comment.equals(other.comment) && releaseYear == other.releaseYear && favorite == other.favorite && watchStatus == other.watchStatus && isPinned == other.isPinned && dateAdded.equals(other.dateAdded) && actors == other.actors && directors == other.directors && genres == other.genres && productionStudio.equals(other.productionStudio);
+    return title.equals(other.title) && rating == other.rating && description.equals(other.description) && comment.equals(other.comment) && releaseYear == other.releaseYear && favorite == other.favorite && watchStatus == other.watchStatus && isPinned == other.isPinned && dateAdded.equals(other.dateAdded) && actors == other.actors && directors == other.directors && genres == other.genres && Objects.equals(productionStudio, other.productionStudio);
   }
 }

@@ -4,6 +4,10 @@ public class Movie extends MSA
 {
   private int runtime;
 
+  public Movie(String title){
+    super(title);
+  }
+
   public Movie(int runtime, String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio){
     super(title, rating, description, comment, releaseYear, favorite, watchStatus, isPinned, productionStudio);
     setRuntime(runtime);
