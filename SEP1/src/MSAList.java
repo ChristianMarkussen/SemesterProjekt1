@@ -131,7 +131,9 @@ public class MSAList {
   }
 
   public ArrayList<MSA> getMSAs(){
-    return msas;
+    ArrayList<MSA> sortedList = new ArrayList<>(msas);
+    sortedList.sort(Comparator.comparing(MSA::isPinned).reversed());
+    return sortedList;
   }
 
   public ArrayList<MSA> getMSAByMovies(){
