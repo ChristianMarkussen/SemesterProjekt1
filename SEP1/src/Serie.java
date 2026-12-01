@@ -14,6 +14,7 @@ public abstract class Serie extends MSA
   public Serie(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio){
     super(title, rating, description, comment, releaseYear, favorite, watchStatus, isPinned, productionStudio);
     seasons = new ArrayList<>();
+    addSeason(new Season(DEFAULT_NUMBER_OF_SEASONS, 20, 1));
   }
 
 
