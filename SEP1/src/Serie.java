@@ -46,6 +46,6 @@ public abstract class Serie extends MSA
       return false;
     }
     Serie other = (Serie) obj;
-    return seasons.equals(other.seasons);
+    return seasons.equals(other.seasons) && super.equals(obj);
   }
 }
