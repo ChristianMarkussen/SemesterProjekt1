@@ -102,7 +102,7 @@ public class MSAList {
   public ArrayList<MSA> getMSAByWatched(){
     ArrayList<MSA> msaWatched = new ArrayList<>();
     for(MSA msa : msas){
-      if(msa.getWatchStatus().equals(WatchStatus.hasWatched)){
+      if(msa.getWatchStatus() == WatchStatus.hasWatched){
         msaWatched.add(msa);
       }
     }
@@ -112,7 +112,7 @@ public class MSAList {
   public ArrayList<MSA> getMSAByWantToWatch(){
     ArrayList<MSA> msaWantToWatch = new ArrayList<>();
     for(MSA msa : msas){
-      if(msa.getWatchStatus().equals(WatchStatus.wantToWatch)){
+      if(msa.getWatchStatus() == WatchStatus.wantToWatch){
         msaWantToWatch.add(msa);
       }
     }
