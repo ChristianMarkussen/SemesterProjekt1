@@ -29,9 +29,7 @@ public abstract class MSA
     this.directors = new ArrayList<>();
     this.actors = new ArrayList<>();
     this.genres = new ArrayList<>();
-    if(dateAdded == null){
-      this.dateAdded = LocalDate.now();
-    }
+    this.dateAdded = LocalDate.now();
   }
 
   public MSA(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio){
@@ -45,12 +43,7 @@ public abstract class MSA
     setPinned(isPinned);
     setProductionStudio(productionStudio);
 
-    if(dateAdded == null){
-      this.dateAdded = LocalDate.now();
-    }
-    else{
-      setDateAdded(dateAdded);
-    }
+    this.dateAdded = LocalDate.now();
 
     
     this.directors = new ArrayList<>();
