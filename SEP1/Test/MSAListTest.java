@@ -316,7 +316,8 @@ class MSAListTest
     assertTrue(liste.getMSA(4).equals(listMSAs.get(4)));
   }
 
-  @Test void getMSAByMovies()
+  //TESTER: getMSAByMovie(), getMSAByAnime(), getMSABySeries()
+  @Test void getMSAByMovieAnimeSeries()
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
@@ -329,21 +330,35 @@ class MSAListTest
         new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
         new ProductionStudio("Christoffer Nolan"));
+    MSA onePiece = new Anime("One Piece", 10, "The One Piece is Real", "THE BEST", 1997, true, WatchStatus.hasWatched, true, new ProductionStudio("Toei Animation"));
+    if(onePiece instanceof Anime a){
+      a.addSeason(new Season(1, 20, 1180));
+    }
+
+    MSA breakingBad = new Series("Breaking Bad", 4, "", "", 2016, false, WatchStatus.noStatus, false, new ProductionStudio("Wublu"));
+    if(breakingBad instanceof Series s){
+      for(int i = 0; i < 5; i++){
+        s.addSeason(new Season((i+1), 45, 20));
+      }
+
+    }
 
     liste.addMSA(cars);
     liste.addMSA(cars2);
+    liste.addMSA(breakingBad);
     liste.addMSA(spiderMan4);
     liste.addMSA(odessey);
+    liste.addMSA(onePiece);
     liste.addMSA(homeAlone);
 
-    ArrayList<MSA> listMSAs = liste.getMSAs();
 
-    assertEquals(5, listMSAs.size());
-    assertTrue(liste.getMSA(0).equals(listMSAs.get(0)));
-    assertTrue(liste.getMSA(1).equals(listMSAs.get(1)));
-    assertTrue(liste.getMSA(2).equals(listMSAs.get(2)));
-    assertTrue(liste.getMSA(3).equals(listMSAs.get(3)));
-    assertTrue(liste.getMSA(4).equals(listMSAs.get(4)));
+    ArrayList<MSA> listMovie = liste.getMSAByMovies();
+    ArrayList<MSA> listAnime = liste.getMSAByAnime();
+    ArrayList<MSA> listSeries = liste.getMSABySeries();
+
+    assertEquals(5, listMovie.size());
+    assertEquals(1, listAnime.size());
+    assertEquals(1, listSeries.size());
   }
 
 }
