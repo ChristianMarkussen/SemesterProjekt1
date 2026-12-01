@@ -308,6 +308,7 @@ class MSAListTest
     assertTrue(liste.getMSA(2).equals(listMSAs.get(2)));
     assertTrue(liste.getMSA(3).equals(listMSAs.get(3)));
     assertTrue(liste.getMSA(4).equals(listMSAs.get(4)));
+    
   }
 
 }
