@@ -14,10 +14,9 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.now(), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     liste.addMSA(cars);
     assertEquals(cars, liste.getMSA(0));
-    assertEquals(60, liste.getMSA(0).getR);
   }
 
   //TESTER: removeMSA(msa), getSize
@@ -25,9 +24,9 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.now(), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA interstellar = new Movie(179, "Interstellar", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     liste.addMSA(interstellar);
     liste.removeMSA(interstellar);
     assertEquals(0, liste.getSize());
@@ -38,15 +37,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.now(), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA interstellar = new Movie(179, "Interstellar", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Interstellar", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, false, WatchStatus.wantToWatch, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Interstellar", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     liste.addMSA(cars);
     liste.addMSA(interstellar);
     liste.addMSA(spiderMan4);
@@ -65,15 +64,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.now(), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA interstellar = new Movie(179, "Interstellar", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Interstellar", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, false, WatchStatus.wantToWatch, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Interstellar", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     liste.addMSA(cars);
     liste.addMSA(interstellar);
     liste.addMSA(spiderMan4);
@@ -93,15 +92,21 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA interstellar = new Movie(179, "Interstellar", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, false, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
-    MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
+    MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false, new ProductionStudio("Christoffer Nolan"));
+
+    cars.setDateAdded(LocalDate.of(2025, 11, 26));
+    interstellar.setDateAdded(LocalDate.now());
+    spiderMan4.setDateAdded(LocalDate.of(2026, 8, 7));
+    odessey.setDateAdded(LocalDate.of(1998, 12, 11));
+    homeAlone.setDateAdded(LocalDate.of(1999, 7, 7));
+
 
     liste.addMSA(cars);
     liste.addMSA(interstellar);
@@ -130,15 +135,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA interstellar = new Movie(179, "Interstellar", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, false, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     liste.addMSA(cars);
     liste.addMSA(interstellar);
@@ -167,15 +172,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, false, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     liste.addMSA(cars);
     liste.addMSA(cars2);
@@ -194,15 +199,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, true, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     liste.addMSA(cars);
     liste.addMSA(cars2);
@@ -223,15 +228,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, true, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     spiderMan4.addGenre(Genre.Action);
     odessey.addGenre(Genre.Action);
@@ -257,15 +262,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, true, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     liste.addMSA(cars);
     liste.addMSA(cars2);
@@ -285,15 +290,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, true, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     liste.addMSA(cars);
     liste.addMSA(cars2);
@@ -315,15 +320,15 @@ class MSAListTest
   {
     MSAList liste = new MSAList();
     MSA cars = new Movie(60, "Cars", 9, "Lightning macqueen", "", 2005, true, WatchStatus.wantToWatch, false,
-        LocalDate.of(2025, 11, 26), new ProductionStudio("Wit Studio"));
+        new ProductionStudio("Wit Studio"));
     MSA cars2 = new Movie(179, "Cars 2", 10, "Space film", "", 2018, true, WatchStatus.hasWatched, true,
-        LocalDate.now(), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA spiderMan4 = new Movie(120, "Spider Man 4", 8, "Spider Man 4", "", 2025, false, WatchStatus.wantToWatch, false,
-        LocalDate.of(2026, 8, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA odessey = new Movie(230, "Odessey", 5, "Warriors", "", 2026, true, WatchStatus.wantToWatch, true,
-        LocalDate.of(1998, 12, 11), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
     MSA homeAlone = new Movie(100, "Home Alone", 7, "Space film", "", 1990, false, WatchStatus.hasWatched, false,
-        LocalDate.of(1999, 7, 7), new ProductionStudio("Christoffer Nolan"));
+        new ProductionStudio("Christoffer Nolan"));
 
     liste.addMSA(cars);
     liste.addMSA(cars2);
