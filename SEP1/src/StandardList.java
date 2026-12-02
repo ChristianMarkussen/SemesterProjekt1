@@ -28,7 +28,7 @@ public class StandardList extends NamedList
        case StandardListType.Want_to_Watch:
          return msaList.getMSAByWantToWatch();
          break;
-       case StandardListType.Want_to_Watch:
+       case StandardListType.Has_seen:
          return msaList.getMSAByWatched();
          break;
        case StandardListType.Favorite:
