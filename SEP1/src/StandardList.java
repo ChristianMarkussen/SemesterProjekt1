@@ -15,26 +15,16 @@ public class StandardList extends NamedList
 
    public ArrayList<MSA> getMSAs()
    {
-     switch (getType()) {
-       case StandardListType.Movie:
-         return msaList.getMSAByMovies();
-         break;
-       case StandardListType.Series:
-         return msaList.getMSABySeries();
-         break;
-       case StandardListType.Anime:
-         return msaList.getMSAByAnime();
-         break;
-       case StandardListType.Want_to_Watch:
-         return msaList.getMSAByWantToWatch();
-         break;
-       case StandardListType.Has_seen:
-         return msaList.getMSAByWatched();
-         break;
-       case StandardListType.Favorite:
-         return msaList.getMSAFavorites();
-         break;
-     }
+     return switch (getType())
+     {
+       case StandardListType.Movie -> msaList.getMSAByMovies();
+       case StandardListType.Series -> msaList.getMSABySeries();
+       case StandardListType.Anime -> msaList.getMSAByAnime();
+       case StandardListType.Want_to_Watch -> msaList.getMSAByWantToWatch();
+       case StandardListType.Has_seen -> msaList.getMSAByWatched();
+       case StandardListType.Favorite -> msaList.getMSAFavorites();
+       case StandardListType.All -> msaList.getMSAs();
+     };
    }
 
    public StandardListType getType()
