@@ -3,7 +3,7 @@ public enum StandardListType
     Movie("Film"),
     Series("Serier"),
     Anime("Anime"),
-    Want_to_see("Vil se"),
+    Want_to_Watch("Vil se"),
     Has_seen("Har set"),
     Favorite("Favoritter");
 
