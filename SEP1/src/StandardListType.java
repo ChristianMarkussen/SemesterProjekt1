@@ -8,7 +8,7 @@ public enum StandardListType
     Has_seen("Har set"),
     Favorite("Favoritter");
 
-
+//Alex er dum
     private String displayName;
 
 
