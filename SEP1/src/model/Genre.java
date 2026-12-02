@@ -1,3 +1,5 @@
+package model;
+
 public enum Genre {
     Action("Action"),
     Drama("Drama"),

@@ -1,3 +1,4 @@
+import model.*;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -30,12 +31,12 @@ class SerieTest
   @Test void getType_Anime()
   {
     Anime anime1 = new Anime("One piece");
-    assertEquals("Anime", anime1.getType());
+    assertEquals("model.Anime", anime1.getType());
   }
   @Test void getType_Series()
   {
     Series anime1 = new Series("One piece");
-    assertEquals("Series", anime1.getType());
+    assertEquals("model.Series", anime1.getType());
   }
   @Test void equalsAnime()
   {

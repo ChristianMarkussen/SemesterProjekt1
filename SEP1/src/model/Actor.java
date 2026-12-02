@@ -1,3 +1,5 @@
+package model;
+
 public class Actor
 {
   private String name;
@@ -32,7 +34,7 @@ public class Actor
   {
     if (actorType == null)
     {
-      throw new IllegalArgumentException("ActorType cant be null");
+      throw new IllegalArgumentException("model.ActorType cant be null");
     }
     this.actorType = actorType;
   }

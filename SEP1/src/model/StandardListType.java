@@ -1,8 +1,10 @@
+package model;
+
 public enum StandardListType
 {
     Movie("Film"),
     Series("Serier"),
-    Anime("Anime"),
+    Anime("model.Anime"),
     Want_to_see("Vil se"),
     Has_seen("Har set"),
     Favorite("Favoritter");

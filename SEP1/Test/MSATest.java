@@ -1,3 +1,4 @@
+import model.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
@@ -54,7 +55,7 @@ class MSATest
   }
 
   @Test void MSA(){
-    MSA cars = new Movie(100,"Cars",10,"","",2005,true,WatchStatus.noStatus,true,new ProductionStudio("pro"));
+    MSA cars = new Movie(100,"Cars",10,"","",2005,true, WatchStatus.noStatus,true,new ProductionStudio("pro"));
     MSA cars2 = new Movie("cars 2");
     cars.setDateAdded(LocalDate.of(2005,12,12));
 

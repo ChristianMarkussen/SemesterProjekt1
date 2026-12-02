@@ -1,3 +1,6 @@
+import model.Anime;
+import model.ProductionStudio;
+import model.WatchStatus;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -12,7 +15,7 @@ class AnimeTest
     Anime type = new Anime("One piece", 3, "Finde One Piece", "okay", 1997, true,
         WatchStatus.hasWatched, true, studio);
 
-    assertEquals("Anime", type.getType());
+    assertEquals("model.Anime", type.getType());
   }
   @Test void equalsTest()
   {

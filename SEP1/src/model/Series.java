@@ -1,6 +1,8 @@
+package model;
+
 public class Series extends Serie
 {
-  private static final String type = "Series";
+  private static final String type = "model.Series";
 
   public Series(String title)
   {

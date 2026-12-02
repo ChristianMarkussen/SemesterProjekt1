@@ -1,3 +1,6 @@
+import model.ProductionStudio;
+import model.Series;
+import model.WatchStatus;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -11,7 +14,7 @@ class SeriesTest
     Series type = new Series("One piece", 3, "Finde One Piece", null, 1997,
         true, WatchStatus.hasWatched, true, yes);
 
-    assertEquals("Series", type.getType());
+    assertEquals("model.Series", type.getType());
   }
 
   @Test void equalsTest()

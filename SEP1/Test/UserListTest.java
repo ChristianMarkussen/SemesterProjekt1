@@ -1,3 +1,7 @@
+import model.MSA;
+import model.Movie;
+import model.UserList;
+import model.WatchStatus;
 import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 import static org.junit.jupiter.api.Assertions.*;
@@ -8,7 +12,8 @@ class UserListTest
     public void addMSA()
     {
         UserList userList = new UserList("Fake");
-        Movie movie = new Movie(12,"Real",4,"Bad","Really bad",1998,false,WatchStatus.noStatus,false,null);
+        Movie movie = new Movie(12,"Real",4,"Bad","Really bad",1998,false,
+            WatchStatus.noStatus,false,null);
 
         userList.addMSA(movie);
 

@@ -1,3 +1,5 @@
+package model;
+
 import java.time.LocalDate;
 import java.time.Year;
 import java.util.ArrayList;
@@ -135,10 +137,10 @@ public abstract class MSA
 
   public void addActor(Actor actor){
     if (actor == null){
-      throw new IllegalArgumentException("Actor cannot be null");
+      throw new IllegalArgumentException("model.Actor cannot be null");
     }
     if (actors.contains(actor)){
-      throw new IllegalArgumentException("Actor is already in the list");
+      throw new IllegalArgumentException("model.Actor is already in the list");
     }
     actors.add(actor);
   }
@@ -160,17 +162,17 @@ public abstract class MSA
 
   public void addDirector(Director director){
     if (director == null){
-      throw new IllegalArgumentException("Director cannot be null");
+      throw new IllegalArgumentException("model.Director cannot be null");
     }
     if (directors.contains(director)){
-      throw new IllegalArgumentException("Director is already in the list");
+      throw new IllegalArgumentException("model.Director is already in the list");
     }
     directors.add(director);
   }
 
   public void addDirectors(ArrayList<Director> directors){
     if (directors == null){
-      throw new IllegalArgumentException("Director cannot be null");
+      throw new IllegalArgumentException("model.Director cannot be null");
     }
     for (Director director : directors){
       addDirector(director);

@@ -1,5 +1,6 @@
+package model;
+
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 
 public class MSAList {
@@ -11,7 +12,7 @@ public class MSAList {
 
   public void addMSA(MSA msa){
     if(msa == null){
-      throw new IllegalArgumentException("MSA cant be null");
+      throw new IllegalArgumentException("model.MSA cant be null");
     }
     msas.add(msa);
   }
@@ -33,7 +34,7 @@ public class MSAList {
   public ArrayList<MSA> sortByNewestReleaseYear(){
     ArrayList<MSA> newestReleaseYear = new ArrayList<>(msas);
     //Comparator.comparing(type) er den type den compare mellem fx her er det int
-    //(MSA::getReleaseYear) herinde kalder man metoden fra MSA som den henter værdier med og compare dem i listen newestReleaseYear
+    //(model.MSA::getReleaseYear) herinde kalder man metoden fra model.MSA som den henter værdier med og compare dem i listen newestReleaseYear
     //
     newestReleaseYear.sort(Comparator.comparingInt(MSA::getReleaseYear).reversed());
     return newestReleaseYear;
