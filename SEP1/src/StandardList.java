@@ -10,7 +10,6 @@ public class StandardList extends NamedList
        super(type.getDisplayName());
        this.type = type;
        this.msaList = msaList;
-
    }
 
    public ArrayList<MSA> getMSAs()
@@ -31,13 +30,4 @@ public class StandardList extends NamedList
    {
        return type;
    }
-
-
-
-
-
-
-
-
-
 }
