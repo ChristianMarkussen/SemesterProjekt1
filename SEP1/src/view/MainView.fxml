@@ -21,7 +21,7 @@
 -->
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="MainController"
+            fx:controller="view.MainController"
             prefWidth="1000.0" prefHeight="800.0">
 
     <!-- ===================== TOP: søg, filtrér, sortér ===================== -->

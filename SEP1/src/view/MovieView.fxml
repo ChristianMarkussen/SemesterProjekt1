@@ -23,10 +23,10 @@
 <?import javafx.scene.text.Font?>
 
 <!-- Vindue til en film (Movie).
-     Skift fx:controller til den fulde klasse-sti, fx "dk.gruppe.gui.MovieController". -->
+     Controlleren ligger i pakken view. -->
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="MovieController"
+            fx:controller="view.MovieController"
             prefWidth="460.0" prefHeight="780.0">
 
     <top>
@@ -56,7 +56,7 @@
                     <Spinner fx:id="releaseYearSpinner" editable="true" maxWidth="Infinity"
                              GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                    <Label text="Rating (0-5):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <Label text="Rating (1-10):" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
                     <Spinner fx:id="ratingSpinner" editable="true" maxWidth="Infinity"
                              GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
