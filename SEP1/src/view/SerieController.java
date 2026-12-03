@@ -83,7 +83,34 @@ public abstract class SerieController {
     protected abstract Serie createNewSerie(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio);
 
 
-    protected abstract void fillFieldsFrom(Serie s);
+    protected void fillFieldsFrom(Serie s){
+        titleField.setText(s.getTitle());
+        ratingSpinner.getValueFactory().setValue((int) s.getRating());
+        releaseYearSpinner.getValueFactory().setValue(s.getReleaseYear());
+        descriptionArea.setText(s.getDescription());
+        commentArea.setText(s.getComment());
+        favoriteCheckBox.setSelected(s.isFavorite());
+        pinnedCheckBox.setSelected(s.isPinned());
+        dateAddedPicker.setValue(s.getDateAdded());
+
+        ProductionStudio studio = s.productionStudio();
+        productionStudioField.setText(studio == null ? "" : studio.getName());
+
+        switch (s.getWatchStatus()) {
+            case wantToWatch -> wantToWatchRadiobutton.setSelected(true);
+            case hasWatched  -> hasWatchedRadiobutton.setSelected(true);
+            default          -> watchStatus.selectToggle(null);
+        }
+
+        seasons.setAll(s.getSeasons());
+        actors.setAll(s.getActors());
+        directors.setAll(s.getDirectors());
+
+        genreListView.getSelectionModel().clearSelection();
+        for (Genre g : s.getGenres()) {
+            genreListView.getSelectionModel().select(g);
+        }
+    }
 
     @FXML protected void handleAddSeason(){
         String title = titleField.getText().trim();
@@ -125,7 +152,7 @@ public abstract class SerieController {
         if (serieBeingEdited == null) modelManager.addMSA(serie);
         else modelManager.saveToJson();
 
-        closeWindow();
+        viewHandler.closeView();
     }
 
     @FXML protected void handleRemoveSeason(){
