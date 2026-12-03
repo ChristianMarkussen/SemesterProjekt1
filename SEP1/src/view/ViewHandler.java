@@ -4,8 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
-import model.*;
-import mediator.*;
+import model.oversigtModel;
 
 public class ViewHandler
 {
@@ -13,8 +12,11 @@ public class ViewHandler
   private Stage primaryStage;
   private oversigtModel model;
 
-  // Gemmer controlleren, så FXML kun loades én gang
+  // Gemmer controllerne, så hver FXML kun loades én gang
   private MainController mainViewController;
+  private AnimeController animeController;
+  private SerieController seriesController;
+  private MovieController movieController;
 
   public ViewHandler(oversigtModel model)
   {
@@ -49,6 +51,12 @@ public class ViewHandler
         break;
     }
 
+    if (root == null)
+    {
+      System.out.println("Kunne ikke åbne view: " + id);
+      return;
+    }
+
     currentScene.setRoot(root);
 
     String title = "";
@@ -68,7 +76,7 @@ public class ViewHandler
     primaryStage.close();
   }
 
-  // Loader FXML første gang, og kalder reset() de følgende gang
+  // Loader FXML første gang, og kalder reset() de følgende gange
   private Region loadMainView(String fxmlFile)
   {
     if (mainViewController == null)
@@ -84,6 +92,7 @@ public class ViewHandler
       catch (Exception e)
       {
         e.printStackTrace();
+        return null;
       }
     }
     else
@@ -95,72 +104,76 @@ public class ViewHandler
 
   private Region loadAnimeView(String fxmlFile)
   {
-    if (AnimeController == null)
+    if (animeController == null)
     {
       try
       {
         FXMLLoader loader = new FXMLLoader();
         loader.setLocation(getClass().getResource(fxmlFile));
         Region root = loader.load();
-        AnimeController = loader.getController();
-        AnimeController.init(this, model, root);
+        animeController = loader.getController();
+        animeController.init(this, model, root);
       }
       catch (Exception e)
       {
         e.printStackTrace();
+        return null;
       }
     }
     else
     {
-      AnimeController.reset();
+      animeController.reset();
     }
-    return AnimeController.getRoot();
-  }
-  private Region loadSeriesView(String fxmlFile)
-  {
-    if (SerieController == null)
-    {
-      try
-      {
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource(fxmlFile));
-        Region root = loader.load();
-        view.SerieController = loader.getController();
-        SerieController.init(this, model, root);
-      }
-      catch (Exception e)
-      {
-        e.printStackTrace();
-      }
-    }
-    else
-    {
-      SerieController.reset();
-    }
-    return SerieController.getRoot();
-  }
-  private Region loadMovieView(String fxmlFile)
-  {
-    if (MovieController == null)
-    {
-      try
-      {
-        FXMLLoader loader = new FXMLLoader();
-        loader.setLocation(getClass().getResource(fxmlFile));
-        Region root = loader.load();
-        view.MovieController = loader.getController();
-        MovieController.init(this, model, root);
-      }
-      catch (Exception e)
-      {
-        e.printStackTrace();
-      }
-    }
-    else
-    {
-      MovieController.reset();
-    }
-    return MovieController.getRoot();
+    return animeController.getRoot();
   }
 
+  private Region loadSeriesView(String fxmlFile)
+  {
+    if (seriesController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        seriesController = loader.getController();
+        seriesController.init(this, model, root);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+        return null;
+      }
+    }
+    else
+    {
+      seriesController.reset();
+    }
+    return seriesController.getRoot();
+  }
+
+  private Region loadMovieView(String fxmlFile)
+  {
+    if (movieController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        movieController = loader.getController();
+        movieController.init(this, model, root);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+        return null;
+      }
+    }
+    else
+    {
+      movieController.reset();
+    }
+    return movieController.getRoot();
+  }
 }

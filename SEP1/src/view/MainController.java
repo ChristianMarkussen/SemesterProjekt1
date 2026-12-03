@@ -7,14 +7,16 @@ import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Region;
-import model.oversigtModel;
+import model.*;
 
 import java.util.Comparator;
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Optional;
 
 public class MainController
 {
-
+  // ---------- Felter fra FXML (navne = fx:id) ----------
   @FXML private TextField searchField;
   @FXML private ComboBox<String> genreFilterComboBox;
   @FXML private ComboBox<String> sortComboBox;
@@ -37,19 +39,27 @@ public class MainController
   @FXML private Label statusLabel;
   @FXML private Label countLabel;
 
+  // ---------- Fælles struktur ----------
   private ViewHandler viewHandler;
   private oversigtModel model;
   private Region root;
 
+  // ---------- Data til tabellen ----------
   private final ObservableList<MsaTableData> allRows = FXCollections.observableArrayList();
   private FilteredList<MsaTableData> filteredRows;
   private SortedList<MsaTableData> sortedRows;
 
+  // Husker hvilken MSA hver tabelrække kommer fra
+  private final Map<MsaTableData, MSA> rowToMsa = new IdentityHashMap<>();
+
   private static final String ALL_GENRES = "Alle genrer";
 
-  public MainController(){}
+  public MainController()
+  {
+  }
 
-  public void init(ViewHandler viewHandler, oversigtModel model, Region root){
+  public void init(ViewHandler viewHandler, oversigtModel model, Region root)
+  {
     this.viewHandler = viewHandler;
     this.model = model;
     this.root = root;
@@ -60,32 +70,46 @@ public class MainController
 
     reset();
   }
-  public void reset(){
+
+  public void reset()
+  {
     searchField.setText("");
     newListNameField.setText("");
     genreFilterComboBox.setValue(null);
     sortComboBox.setValue(null);
 
     loadLists();
-    if (namedListView.getSelectionModel().getSelectedItems() == null && !namedListView.getItems().isEmpty()){
+    if (namedListView.getSelectionModel().getSelectedItem() == null
+        && !namedListView.getItems().isEmpty())
+    {
       namedListView.getSelectionModel().selectFirst();
     }
     loadRows();
     applyFilterAndSort();
     setStatus("Klar");
   }
-  public Region getRoot(){
+
+  public Region getRoot()
+  {
     return root;
   }
+
+  // =====================================================
+  //  Opsætning (kaldes én gang fra init)
+  // =====================================================
+
   private void setupTable()
   {
     pinnedColumn.setCellValueFactory(d -> d.getValue().getPinnedProperty());
-    pinnedColumn.setCellFactory(col -> new TableCell<MsaTableData, Boolean>(){
-      @Override protected void updateItem(Boolean pinned, boolean empty){
+    pinnedColumn.setCellFactory(col -> new TableCell<MsaTableData, Boolean>()
+    {
+      @Override protected void updateItem(Boolean pinned, boolean empty)
+      {
         super.updateItem(pinned, empty);
         setText((!empty && pinned != null && pinned) ? "📌" : "");
       }
     });
+
     titleColumn.setCellValueFactory(d -> d.getValue().getTitleProperty());
     typeColumn.setCellValueFactory(d -> d.getValue().getTypeProperty());
     releaseYearColumn.setCellValueFactory(d -> d.getValue().getReleaseYearProperty());
@@ -98,6 +122,7 @@ public class MainController
     sortedRows = new SortedList<>(filteredRows);
     msaTable.setItems(sortedRows);
   }
+
   private void setupComboBoxes()
   {
     sortComboBox.getItems().addAll(
@@ -105,6 +130,7 @@ public class MainController
         "År (nyeste først)", "År (ældste først)",
         "Rating (højeste først)", "Tilføjet (nyeste først)");
   }
+
   private void setupListView()
   {
     // Når man vælger en anden liste: opdatér overskrift, knapper og tabel
@@ -118,14 +144,89 @@ public class MainController
         });
   }
 
-  private void loadLists(){
+  // =====================================================
+  //  Hentning af data fra modellen
+  // =====================================================
 
+  private void loadLists()
+  {
+    String selected = namedListView.getSelectionModel().getSelectedItem();
+    namedListView.getItems().clear();
+    for (NamedList list : model.getAllList())
+    {
+      // ANTAGELSE: NamedList har getName()
+      namedListView.getItems().add(list.getName());
+    }
+    if (selected != null && namedListView.getItems().contains(selected))
+    {
+      namedListView.getSelectionModel().select(selected);
+    }
   }
-  private void loadRows(){
+
+  private void loadRows()
+  {
+    allRows.clear();
+    rowToMsa.clear();
+
+    NamedList list = findList(namedListView.getSelectionModel().getSelectedItem());
+    if (list != null)
+    {
+      // ANTAGELSE: NamedList har getMSAs(), der returnerer ArrayList<MSA>
+      for (MSA msa : list.getMSAs())
+      {
+        MsaTableData row = toRow(msa);
+        allRows.add(row);
+        rowToMsa.put(row, msa);
+      }
+    }
     updateGenreChoices();
     updateCount();
   }
-  private void updateGenreChoices(){
+
+  private MsaTableData toRow(MSA msa)
+  {
+    // ANTAGELSE: MSA har isPinned(), getTitle(), getReleaseYear(), getRating(),
+    // getGenres() (liste af Genre) og getDateAdded() (LocalDate)
+    StringBuilder genres = new StringBuilder();
+    for (Genre genre : msa.getGenres())
+    {
+      if (genres.length() > 0)
+      {
+        genres.append(", ");
+      }
+      genres.append(genre);
+    }
+
+    return new MsaTableData(
+        msa.isPinned(),
+        msa.getTitle(),
+        typeName(msa),
+        msa.getReleaseYear(),
+        msa.getRating(),
+        genres.toString(),
+        String.valueOf(msa.getDateAdded()));
+  }
+
+  private String typeName(MSA msa)
+  {
+    // Anime tjekkes først, hvis den arver fra Series
+    if (msa instanceof Anime)
+    {
+      return "Anime";
+    }
+    if (msa instanceof Series)
+    {
+      return "Serie";
+    }
+    if (msa instanceof Movie)
+    {
+      return "Film";
+    }
+    return "";
+  }
+
+  private void updateGenreChoices()
+  {
     String previous = genreFilterComboBox.getValue();
     genreFilterComboBox.getItems().clear();
     genreFilterComboBox.getItems().add(ALL_GENRES);
@@ -141,26 +242,38 @@ public class MainController
         }
       }
     }
-    if (previous != null && genreFilterComboBox.getItems().contains(previous)){
+    if (previous != null && genreFilterComboBox.getItems().contains(previous))
+    {
       genreFilterComboBox.setValue(previous);
     }
   }
-  private void applyFilterAndSort(){
+
+  // =====================================================
+  //  Filtrering og sortering
+  // =====================================================
+
+  private void applyFilterAndSort()
+  {
     String search = searchField.getText() == null
         ? "" : searchField.getText().trim().toLowerCase();
     String genre = genreFilterComboBox.getValue();
     boolean filterGenre = genre != null && !genre.equals(ALL_GENRES);
 
-    filteredRows.setPredicate(row -> {
+    filteredRows.setPredicate(row ->
+    {
       boolean matchesTitle = row.getTitleProperty().get().toLowerCase().contains(search);
-      boolean matchesGenre = !filterGenre || row.getGenresProperty().get().toLowerCase().contains(genre.toLowerCase());
+      boolean matchesGenre = !filterGenre
+          || row.getGenresProperty().get().toLowerCase().contains(genre.toLowerCase());
       return matchesTitle && matchesGenre;
     });
+
     sortedRows.setComparator(buildComparator());
     updateCount();
   }
+
   private Comparator<MsaTableData> buildComparator()
   {
+    // Fastgjorte titler (📌) kommer altid først
     Comparator<MsaTableData> pinnedFirst = Comparator.comparing(
         (MsaTableData row) -> !row.getPinnedProperty().get());
 
@@ -171,7 +284,7 @@ public class MainController
     }
 
     Comparator<MsaTableData> byChoice;
-    switch(choice)
+    switch (choice)
     {
       case "Titel (A-Å)":
         byChoice = Comparator.comparing(
@@ -194,7 +307,7 @@ public class MainController
             (MsaTableData r) -> r.getRatingProperty().get()).reversed();
         break;
       case "Tilføjet (nyeste først)":
-        // Virker korrekt hvis datoen er skrevet som ÅÅÅÅ-MM-DD
+        // Virker korrekt, fordi datoen er skrevet som ÅÅÅÅ-MM-DD
         byChoice = Comparator.comparing(
             (MsaTableData r) -> r.getDateAddedProperty().get()).reversed();
         break;
@@ -203,6 +316,11 @@ public class MainController
     }
     return pinnedFirst.thenComparing(byChoice);
   }
+
+  // =====================================================
+  //  Små hjælpemetoder
+  // =====================================================
+
   private void setStatus(String text)
   {
     statusLabel.setText(text);
@@ -212,17 +330,36 @@ public class MainController
   {
     countLabel.setText(filteredRows.size() + " titler");
   }
-  private boolean isStandartList(String listName)
+
+  private NamedList findList(String name)
   {
-    return false;
+    if (name == null)
+    {
+      return null;
+    }
+    for (NamedList list : model.getAllList())
+    {
+      if (list.getName().equals(name))
+      {
+        return list;
+      }
+    }
+    return null;
   }
 
-  private void updateButtonStates(){
+  private boolean isStandardList(String listName)
+  {
+    return findList(listName) instanceof StandardList;
+  }
+
+  private void updateButtonStates()
+  {
     String selected = namedListView.getSelectionModel().getSelectedItem();
     boolean standard = selected == null || isStandardList(selected);
     removeListButton.setDisable(standard);
     removeFromListButton.setDisable(standard);
   }
+
   private boolean confirm(String message)
   {
     Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
@@ -231,7 +368,9 @@ public class MainController
     Optional<ButtonType> result = alert.showAndWait();
     return result.isPresent() && result.get() == ButtonType.OK;
   }
-  private MsaTableData getSelectedRow(){
+
+  private MsaTableData getSelectedRow()
+  {
     MsaTableData selected = msaTable.getSelectionModel().getSelectedItem();
     if (selected == null)
     {
@@ -239,6 +378,12 @@ public class MainController
     }
     return selected;
   }
+
+  // =====================================================
+  //  Eventmetoder (navne = onAction / onKeyReleased i FXML)
+  // =====================================================
+
+  // ----- Top -----
   @FXML private void handleSearch()
   {
     applyFilterAndSort();
@@ -253,6 +398,7 @@ public class MainController
   {
     applyFilterAndSort();
   }
+
   @FXML private void handleResetFilters()
   {
     searchField.setText("");
@@ -261,24 +407,24 @@ public class MainController
     applyFilterAndSort();
     setStatus("Filtre nulstillet");
   }
-@FXML private void handleAddList(){
-  String name = newListNameField.getText();
-  try
+
+  // ----- Venstre: lister -----
+  @FXML private void handleAddList()
   {
-    if (name == null || name.trim().isEmpty())
+    String name = newListNameField.getText();
+    try
     {
-      throw new IllegalArgumentException("Listenavn må ikke være tomt");
+      model.addUserList(name);
+      newListNameField.setText("");
+      loadLists();
+      setStatus("Listen \"" + name.trim() + "\" er oprettet");
     }
-    model.addList(name.trim());
-    newListNameField.setText("");
-    loadLists();
-    setStatus("Listen \"" + name.trim() + "\" er oprettet");
+    catch (Exception e)
+    {
+      setStatus(e.getMessage());
+    }
   }
-  catch (Exception e)
-  {
-    setStatus(e.getMessage());
-  }
-}
+
   @FXML private void handleRemoveList()
   {
     String selected = namedListView.getSelectionModel().getSelectedItem();
@@ -296,7 +442,7 @@ public class MainController
     {
       try
       {
-        model.removeList(selected);
+        model.removeUserList((UserList) findList(selected));
         loadLists();
         namedListView.getSelectionModel().selectFirst();
         setStatus("Listen er slettet");
@@ -307,23 +453,23 @@ public class MainController
       }
     }
   }
+
+  // ----- Midte: knapper under tabellen -----
   @FXML private void handleNewMovie()
   {
     viewHandler.openView("movie");
-    setStatus("Ny film: vinduet er ikke lavet endnu");
   }
 
   @FXML private void handleNewSeries()
   {
     viewHandler.openView("series");
-    setStatus("Ny serie: vinduet er ikke lavet endnu");
   }
 
   @FXML private void handleNewAnime()
   {
     viewHandler.openView("anime");
-    setStatus("Ny anime: vinduet er ikke lavet endnu");
   }
+
   @FXML private void handleOpenSelected()
   {
     MsaTableData selected = getSelectedRow();
@@ -331,9 +477,10 @@ public class MainController
     {
       return;
     }
-    // TODO: gem det valgte i ViewState og kald viewHandler.openView("details");
+    // TODO: gem rowToMsa.get(selected) i ViewState, og åbn det rigtige vindue
     setStatus("Åbn \"" + selected.getTitleProperty().get() + "\": vinduet er ikke lavet endnu");
   }
+
   @FXML private void handleAddToUserList()
   {
     MsaTableData selected = getSelectedRow();
@@ -341,20 +488,20 @@ public class MainController
     {
       return;
     }
-    ObservableList<String> userLists = FXCollections.observableArrayList();
-    for (String name : namedListView.getItems())
+
+    // Tilbyd kun brugerens egne lister
+    ObservableList<String> userListNames = FXCollections.observableArrayList();
+    for (NamedList list : model.getUserList())
     {
-      if (!isStandardList(name))
-      {
-        userLists.add(name);
-      }
+      userListNames.add(list.getName());
     }
-    if (userLists.isEmpty())
+    if (userListNames.isEmpty())
     {
       setStatus("Du har ingen egne lister endnu. Opret en først");
       return;
     }
-    ChoiceDialog<String> dialog = new ChoiceDialog<>(userLists.get(0), userLists);
+
+    ChoiceDialog<String> dialog = new ChoiceDialog<>(userListNames.get(0), userListNames);
     dialog.setTitle("Tilføj til liste");
     dialog.setHeaderText("Tilføj \"" + selected.getTitleProperty().get() + "\" til:");
     Optional<String> result = dialog.showAndWait();
@@ -363,7 +510,7 @@ public class MainController
     {
       try
       {
-        // TODO(model): model.addToList(result.get(), <den valgte titel>);
+        model.addMSAToUserList(rowToMsa.get(selected), (UserList) findList(result.get()));
         setStatus("Tilføjet til \"" + result.get() + "\"");
       }
       catch (Exception e)
@@ -372,6 +519,7 @@ public class MainController
       }
     }
   }
+
   @FXML private void handleRemoveFromUserList()
   {
     MsaTableData selected = getSelectedRow();
@@ -380,9 +528,14 @@ public class MainController
     {
       return;
     }
+    if (isStandardList(listName))
+    {
+      setStatus("Man kan ikke fjerne titler fra en standardliste");
+      return;
+    }
     try
     {
-      // TODO(model): model.removeFromList(listName, <den valgte titel>);
+      model.removeMSAFromUserList(rowToMsa.get(selected), (UserList) findList(listName));
       loadRows();
       applyFilterAndSort();
       setStatus("Fjernet fra \"" + listName + "\"");
@@ -392,6 +545,7 @@ public class MainController
       setStatus(e.getMessage());
     }
   }
+
   @FXML private void handleDeleteMSA()
   {
     MsaTableData selected = getSelectedRow();
@@ -403,7 +557,7 @@ public class MainController
     {
       try
       {
-        // TODO(model): model.deleteMSA(<den valgte titel>);
+        model.removeMSA(rowToMsa.get(selected));
         loadRows();
         applyFilterAndSort();
         setStatus("Titlen er slettet");
@@ -413,9 +567,5 @@ public class MainController
         setStatus(e.getMessage());
       }
     }
-  }
-  private boolean isStandardList(String listName)
-  {
-    return model.isStandardList(listName);
   }
 }

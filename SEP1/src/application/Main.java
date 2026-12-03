@@ -1,19 +1,18 @@
 package application;
 
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
+import mediator.OversigtModelManager;
+import view.ViewHandler;
 
 public class Main extends Application
 {
   @Override
-  public void start(Stage stage) throws Exception
+  public void start(Stage stage)
   {
-    FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/MainView.fxml"));
-    stage.setScene(new Scene(loader.load()));
-    stage.setTitle("Min Film- og Serieoversigt");
-    stage.show();
+    OversigtModelManager model = new OversigtModelManager();
+    ViewHandler viewHandler = new ViewHandler(model);
+    viewHandler.start(stage);
   }
 
   public static void main(String[] args)

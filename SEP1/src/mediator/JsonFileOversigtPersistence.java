@@ -1,6 +1,7 @@
 package mediator;
 
-import model.Oversigt;
+import com.google.gson.GsonBuilder;
+import model.*;
 import com.google.gson.Gson;
 import com.google.gson.JsonParseException;
 
@@ -14,7 +15,18 @@ public class JsonFileOversigtPersistence implements OversigtPersistence{
 
     public JsonFileOversigtPersistence(String fileName){
         this.fileName = fileName;
-        parser = new Gson();
+        parser = new GsonBuilder()
+            .registerTypeAdapter(NamedList.class,
+                new PolymorphicAdapter<NamedList>()
+                    .register(StandardList.class)
+                    .register(UserList.class))
+            .registerTypeAdapter(MSA.class,
+                new PolymorphicAdapter<MSA>()
+                    .register(Movie.class)
+                    .register(Series.class)
+                    .register(Anime.class))
+            .setPrettyPrinting()
+            .create();
     }
 
     @Override public void save(Oversigt oversigt) throws PersistenceException{
