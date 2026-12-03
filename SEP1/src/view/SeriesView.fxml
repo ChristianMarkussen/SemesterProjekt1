@@ -24,6 +24,8 @@
 
 <!-- Vindue til en serie (Series).
      Controlleren ligger i pakken view. -->
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="view.SeriesController"
@@ -71,9 +73,14 @@
 
                 <HBox spacing="12.0">
                     <CheckBox fx:id="favoriteCheckBox" text="Favorit"/>
-                    <CheckBox fx:id="hasWatchedCheckBox" text="Har set"/>
-                    <CheckBox fx:id="wantToWatchCheckBox" text="Vil se"/>
                     <CheckBox fx:id="pinnedCheckBox" text="Fastgjort"/>
+                    <RadioButton fx:id="hasWatchedCheckBox" text="Har set">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="watchStatus"/>
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="wantToWatchCheckBox" text="Vil se" toggleGroup="$watchStatus"/>
+
                 </HBox>
 
                 <Label text="Beskrivelse:"/>

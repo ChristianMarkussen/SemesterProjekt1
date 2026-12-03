@@ -1,7 +1,6 @@
 package view;
 import model.*;
 
-import static model.StandardListType.Series;
 
 public class SeriesController extends SerieController{
 
