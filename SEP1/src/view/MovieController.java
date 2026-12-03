@@ -17,8 +17,8 @@ public class MovieController
     @FXML private DatePicker dateAddedPicker;
 
     @FXML private CheckBox favoriteCheckBox;
-    @FXML private CheckBox hasWatchedCheckBox;
-    @FXML private CheckBox wantToWatchCheckBox;
+    @FXML private RadioButton hasWatchedCheckBox;
+    @FXML private RadioButton wantToWatchCheckBox;
     @FXML private CheckBox pinnedCheckBox;
 
     @FXML private TextArea descriptionArea;

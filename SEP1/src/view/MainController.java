@@ -414,4 +414,8 @@ public class MainController
       }
     }
   }
+  private boolean isStandardList(String listName)
+  {
+    return model.isStandardList(listName);
+  }
 }

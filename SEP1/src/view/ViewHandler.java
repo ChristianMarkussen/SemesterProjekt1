@@ -4,7 +4,8 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.layout.Region;
 import javafx.stage.Stage;
-import model.oversigtModel;
+import model.*;
+import mediator.*;
 
 public class ViewHandler
 {
@@ -41,7 +42,7 @@ public class ViewHandler
         root = loadAnimeView("AnimeView.fxml");
         break;
       case "series":
-        root = loadSerieView("SeriesView.fxml");
+        root = loadSeriesView("SeriesView.fxml");
         break;
       case "movie":
         root = loadMovieView("MovieView.fxml");
@@ -114,6 +115,52 @@ public class ViewHandler
       AnimeController.reset();
     }
     return AnimeController.getRoot();
+  }
+  private Region loadSeriesView(String fxmlFile)
+  {
+    if (SerieController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        view.SerieController = loader.getController();
+        SerieController.init(this, model, root);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+      }
+    }
+    else
+    {
+      SerieController.reset();
+    }
+    return SerieController.getRoot();
+  }
+  private Region loadMovieView(String fxmlFile)
+  {
+    if (MovieController == null)
+    {
+      try
+      {
+        FXMLLoader loader = new FXMLLoader();
+        loader.setLocation(getClass().getResource(fxmlFile));
+        Region root = loader.load();
+        view.MovieController = loader.getController();
+        MovieController.init(this, model, root);
+      }
+      catch (Exception e)
+      {
+        e.printStackTrace();
+      }
+    }
+    else
+    {
+      MovieController.reset();
+    }
+    return MovieController.getRoot();
   }
 
 }
