@@ -212,5 +212,9 @@ public abstract class SerieController {
         }
     }
 
+    protected Region getRoot(){
+        return root;
+    }
+
 
 }
