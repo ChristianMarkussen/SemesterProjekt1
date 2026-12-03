@@ -8,6 +8,7 @@ import javafx.scene.control.*;
 import mediator.OversigtModelManager;
 import model.*;
 
+import javax.swing.plaf.synth.Region;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
@@ -42,6 +43,9 @@ public abstract class SerieController {
     protected ObservableList<Actor> actors = FXCollections.observableArrayList();
     protected ObservableList<Director> directors = FXCollections.observableArrayList();
 
+    protected Region root;
+    protected ViewHandler viewHandler;
+
     @FXML protected void initialize(){
         releaseYearSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1900, LocalDate.now().getYear(), LocalDate.now().getYear(), 1)); //min, max, start, step
         ratingSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 10, 5, 1));
@@ -59,6 +63,13 @@ public abstract class SerieController {
         seasonTable.setItems(seasons); //mangler implementering af state (seasons)
         actorListView.setItems(actors);
         directorListView.setItems(directors);
+    }
+
+    public void init(ViewHandler viewHandler, OversigtModelManager modelManager, Region root){
+        this.viewHandler = viewHandler;
+        this.modelManager = modelManager;
+        this.root = root;
+        reset();
     }
 
     public void setup(OversigtModelManager modelManager, Serie toEdit){
@@ -153,6 +164,25 @@ public abstract class SerieController {
 
     @FXML protected void handleSave(){
 
+    }
+
+    public void reset(){
+        if (serieBeingEdited != null) {
+            fillFieldsFrom(serieBeingEdited);
+        } else {
+            titleField.clear();
+            descriptionArea.clear();
+            commentArea.clear();
+            productionStudioField.clear();
+            favoriteCheckBox.setSelected(false);
+            pinnedCheckBox.setSelected(false);
+            watchStatus.selectToggle(null);
+            seasons.clear();
+            actors.clear();
+            directors.clear();
+            genreListView.getSelectionModel().clearSelection();
+            dateAddedPicker.setValue(null);
+        }
     }
 
 
