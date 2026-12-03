@@ -54,4 +54,10 @@ public enum Genre {
     {
         return displayName;
     }
+
+    @Override
+    public String toString()
+    {
+        return displayName;
+    }
 }

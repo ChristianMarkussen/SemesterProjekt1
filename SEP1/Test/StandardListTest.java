@@ -1,3 +1,6 @@
+import model.MSAList;
+import model.StandardList;
+import model.StandardListType;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
