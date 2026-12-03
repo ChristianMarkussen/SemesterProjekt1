@@ -34,4 +34,6 @@ public interface oversigtModel
   ArrayList<MSA> sortByOldestAdded();
   ArrayList<MSA> sortByHighestRating();
   ArrayList<MSA> sortByLowestRating();
+
+  void saveToJson();
 }

@@ -5,20 +5,20 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
-import mediator.OversigtModelManager;
+import javafx.scene.layout.Region;
 import model.*;
 
-import javax.swing.plaf.synth.Region;
 import java.time.LocalDate;
 import java.util.ArrayList;
 
-public abstract class SerieController {
+public abstract class SerieController
+{
     @FXML protected Label headerLabel;
     @FXML protected TextField titleField;
     @FXML protected Spinner<Integer> releaseYearSpinner;
     @FXML protected Spinner<Integer> ratingSpinner;
     @FXML protected TextField productionStudioField;
-    @FXML protected DatePicker dateAddedPicker; //HVORFOR HAR VI DENNE I FXML... har bare indsat tho
+    @FXML protected DatePicker dateAddedPicker;
     @FXML protected CheckBox favoriteCheckBox;
     @FXML protected CheckBox pinnedCheckBox;
     @FXML protected ToggleGroup watchStatus;
@@ -37,53 +37,96 @@ public abstract class SerieController {
     @FXML protected ListView<Director> directorListView;
     @FXML protected TextField directorNameField;
 
-    protected OversigtModelManager modelManager;
-    protected Serie serieBeingEdited;
     protected ObservableList<Season> seasons = FXCollections.observableArrayList();
     protected ObservableList<Actor> actors = FXCollections.observableArrayList();
     protected ObservableList<Director> directors = FXCollections.observableArrayList();
 
-    protected Region root;
-    protected ViewHandler viewHandler;
+    private Region root;
+    private ViewHandler viewHandler;
+    private oversigtModel model;
+    private Serie serieBeingEdited;
 
-    @FXML protected void initialize(){
-        releaseYearSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1900, LocalDate.now().getYear(), LocalDate.now().getYear(), 1)); //min, max, start, step
+    // Kaldes automatisk af FXMLLoader (før init, så brug ikke model her)
+    @FXML protected void initialize()
+    {
+        releaseYearSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+            1900, LocalDate.now().getYear(), LocalDate.now().getYear(), 1));
         ratingSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 10, 5, 1));
         newEpisodesSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 12));
         newAvgRuntimeSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 51420, 20));
 
         genreListView.setItems(FXCollections.observableArrayList(Genre.values()));
-        actorListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
+        genreListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
         actorTypeComboBox.setItems(FXCollections.observableArrayList(ActorType.values()));
 
-        seasonNumberColumn.setCellValueFactory(c ->new SimpleObjectProperty<>(c.getValue().getSeasonNumber()));
-        episodesColumn.setCellValueFactory(c ->new SimpleObjectProperty<>(c.getValue().getEpisodes()));
-        avgRuntimeColumn.setCellValueFactory(c ->new SimpleObjectProperty<>(c.getValue().getAvgRunTime()));
+        seasonNumberColumn.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getSeasonNumber()));
+        episodesColumn.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getEpisodes()));
+        avgRuntimeColumn.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getAvgRunTime()));
 
-        seasonTable.setItems(seasons); //mangler implementering af state (seasons)
+        seasonTable.setItems(seasons);
         actorListView.setItems(actors);
         directorListView.setItems(directors);
     }
 
-    public void init(ViewHandler viewHandler, OversigtModelManager modelManager, Region root){
+    public void init(ViewHandler viewHandler, oversigtModel model, Region root)
+    {
         this.viewHandler = viewHandler;
-        this.modelManager = modelManager;
+        this.model = model;
         this.root = root;
         reset();
     }
 
-    public void setup(OversigtModelManager modelManager, Serie toEdit){
-        this.modelManager = modelManager;
-        this.serieBeingEdited = toEdit;
-        if(toEdit != null){
-            fillFieldsFrom(toEdit);
+    // Kaldes hver gang vinduet åbnes: udfyld med den valgte serie, eller ryd felterne
+    public void reset()
+    {
+        MSA selected = viewHandler.getViewState().getSelectedMSA();
+        serieBeingEdited = (selected instanceof Serie) ? (Serie) selected : null;
+
+        if (serieBeingEdited != null)
+        {
+            fillFieldsFrom(serieBeingEdited);
+        }
+        else
+        {
+            clearFields();
         }
     }
 
-    protected abstract Serie createNewSerie(String title, int rating, String description, String comment, int releaseYear, boolean favorite, WatchStatus watchStatus, boolean isPinned, ProductionStudio productionStudio);
+    public Region getRoot()
+    {
+        return root;
+    }
 
+    // Underklasserne bestemmer, om der oprettes en serie eller en anime
+    protected abstract Serie createNewSerie(String title, int rating, String description,
+        String comment, int releaseYear, boolean favorite, WatchStatus watchStatus,
+        boolean isPinned, ProductionStudio productionStudio);
 
-    protected void fillFieldsFrom(Serie s){
+    private void clearFields()
+    {
+        titleField.clear();
+        descriptionArea.clear();
+        commentArea.clear();
+        productionStudioField.clear();
+        actorNameField.clear();
+        directorNameField.clear();
+        favoriteCheckBox.setSelected(false);
+        pinnedCheckBox.setSelected(false);
+        watchStatus.selectToggle(null);
+        seasons.clear();
+        actors.clear();
+        directors.clear();
+        genreListView.getSelectionModel().clearSelection();
+
+        releaseYearSpinner.getValueFactory().setValue(LocalDate.now().getYear());
+        ratingSpinner.getValueFactory().setValue(5);
+        newEpisodesSpinner.getValueFactory().setValue(12);
+        newAvgRuntimeSpinner.getValueFactory().setValue(20);
+        dateAddedPicker.setValue(LocalDate.now());
+    }
+
+    protected void fillFieldsFrom(Serie s)
+    {
         titleField.setText(s.getTitle());
         ratingSpinner.getValueFactory().setValue((int) s.getRating());
         releaseYearSpinner.getValueFactory().setValue(s.getReleaseYear());
@@ -96,10 +139,11 @@ public abstract class SerieController {
         ProductionStudio studio = s.productionStudio();
         productionStudioField.setText(studio == null ? "" : studio.getName());
 
-        switch (s.getWatchStatus()) {
+        switch (s.getWatchStatus())
+        {
             case wantToWatch -> wantToWatchRadiobutton.setSelected(true);
-            case hasWatched  -> hasWatchedRadiobutton.setSelected(true);
-            default          -> watchStatus.selectToggle(null);
+            case hasWatched -> hasWatchedRadiobutton.setSelected(true);
+            default -> watchStatus.selectToggle(null);
         }
 
         seasons.setAll(s.getSeasons());
@@ -107,26 +151,122 @@ public abstract class SerieController {
         directors.setAll(s.getDirectors());
 
         genreListView.getSelectionModel().clearSelection();
-        for (Genre g : s.getGenres()) {
+        for (Genre g : s.getGenres())
+        {
             genreListView.getSelectionModel().select(g);
         }
     }
 
-    @FXML protected void handleAddSeason(){
+    private void showError(String message)
+    {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
+        alert.setHeaderText(message);
+        alert.showAndWait();
+    }
+
+    // ---------- Sæsoner ----------
+    @FXML protected void handleAddSeason()
+    {
+        Season season = new Season(seasons.size() + 1,
+            newAvgRuntimeSpinner.getValue(), newEpisodesSpinner.getValue());
+        seasons.add(season);
+    }
+
+    @FXML protected void handleRemoveSeason()
+    {
+        Season selected = seasonTable.getSelectionModel().getSelectedItem();
+        if (selected == null)
+        {
+            return;
+        }
+        seasons.remove(selected);
+        for (int i = 0; i < seasons.size(); i++)
+        {
+            seasons.get(i).setSeasonNumber(i + 1);
+        }
+        seasonTable.refresh();
+    }
+
+    // ---------- Skuespillere ----------
+    @FXML protected void handleAddActor()
+    {
+        String name = actorNameField.getText().trim();
+        ActorType type = actorTypeComboBox.getValue();
+        if (name.isEmpty() || type == null)
+        {
+            showError("Skriv et navn og vælg en type");
+            return;
+        }
+        // ANTAGELSE: Actor har en konstruktør (navn, type)
+        actors.add(new Actor(name, type));
+        actorNameField.clear();
+    }
+
+    @FXML protected void handleRemoveActor()
+    {
+        Actor selected = actorListView.getSelectionModel().getSelectedItem();
+        if (selected != null)
+        {
+            actors.remove(selected);
+        }
+    }
+
+    // ---------- Instruktører ----------
+    @FXML protected void handleAddDirector()
+    {
+        String name = directorNameField.getText().trim();
+        if (name.isEmpty())
+        {
+            showError("Skriv et navn");
+            return;
+        }
+        // ANTAGELSE: Director har en konstruktør (navn)
+        directors.add(new Director(name));
+        directorNameField.clear();
+    }
+
+    @FXML protected void handleRemoveDirector()
+    {
+        Director selected = directorListView.getSelectionModel().getSelectedItem();
+        if (selected != null)
+        {
+            directors.remove(selected);
+        }
+    }
+
+    // ---------- Annullér og gem ----------
+    @FXML protected void handleCancel()
+    {
+        viewHandler.openView("main");
+    }
+
+    @FXML protected void handleSave()
+    {
         String title = titleField.getText().trim();
-        if(title.isEmpty()){return;} //show alert
+        if (title.isEmpty())
+        {
+            showError("Titel må ikke være tom");
+            return;
+        }
+
         int rating = ratingSpinner.getValue();
         String description = descriptionArea.getText();
         String comment = commentArea.getText();
         int releaseYear = releaseYearSpinner.getValue();
         boolean favorite = favoriteCheckBox.isSelected();
-        WatchStatus watchStatus = wantToWatchRadiobutton.isSelected() ? WatchStatus.wantToWatch : hasWatchedRadiobutton.isSelected() ? WatchStatus.hasWatched : WatchStatus.noStatus;
+        boolean isPinned = pinnedCheckBox.isSelected();
 
-        Boolean isPinned = pinnedCheckBox.isSelected();
+        WatchStatus status = wantToWatchRadiobutton.isSelected() ? WatchStatus.wantToWatch
+            : hasWatchedRadiobutton.isSelected() ? WatchStatus.hasWatched
+            : WatchStatus.noStatus;
+
         String studioName = productionStudioField.getText().trim();
         ProductionStudio productionStudio = studioName.isEmpty() ? null : new ProductionStudio(studioName);
 
-        Serie serie = (serieBeingEdited == null) ? createNewSerie(title, rating, description, comment, releaseYear, favorite, watchStatus, isPinned, productionStudio) : serieBeingEdited;
+        Serie serie = (serieBeingEdited == null)
+            ? createNewSerie(title, rating, description, comment, releaseYear,
+            favorite, status, isPinned, productionStudio)
+            : serieBeingEdited;
 
         serie.setTitle(title);
         serie.setRating(rating);
@@ -136,6 +276,8 @@ public abstract class SerieController {
         serie.setFavorite(favorite);
         serie.setPinned(isPinned);
         serie.setProductionStudio(productionStudio);
+        // ANTAGELSE: Serie har setWatchStatus
+        serie.setWatchStatus(status);
 
         for (Season s : new ArrayList<>(serie.getSeasons())) serie.removeSeason(s);
         for (Season s : seasons) serie.addSeason(s);
@@ -149,72 +291,15 @@ public abstract class SerieController {
         for (Director d : new ArrayList<>(serie.getDirectors())) serie.removeDirector(d);
         for (Director d : directors) serie.addDirector(d);
 
-        if (serieBeingEdited == null) modelManager.addMSA(serie);
-        else modelManager.saveToJson();
-
-        viewHandler.closeView();
-    }
-
-    @FXML protected void handleRemoveSeason(){
-        Season season = new Season(seasons.size()+1, newAvgRuntimeSpinner.getValue(), newEpisodesSpinner.getValue());
-        season.setEpisodes(newEpisodesSpinner.getValue());
-        season.setAvgRunTime(newAvgRuntimeSpinner.getValue());
-        seasons.add(season);
-    }
-
-
-    @FXML protected void handleAddActor(){
-        Season selected = seasonTable.getSelectionModel().getSelectedItem();
-        if(selected == null) return;
-        seasons.remove(selected);
-        for (int i = 0; i < seasons.size(); i++){
-            seasons.get(i).setSeasonNumber(i+1);
+        if (serieBeingEdited == null)
+        {
+            model.addMSA(serie);
         }
-        seasonTable.refresh();
-    }
-
-    @FXML protected void handleRemoveActor(){
-        //skriv kode her
-    }
-
-    @FXML protected void handleAddDirector(){
-        //skriv kode her
-    }
-
-    @FXML protected void handleRemoveDirector(){
-        //skriv kode her
-    }
-
-    @FXML protected void handleCancel(){
-        //skriv kode her
-    }
-
-    @FXML protected void handleSave(){
-
-    }
-
-    public void reset(){
-        if (serieBeingEdited != null) {
-            fillFieldsFrom(serieBeingEdited);
-        } else {
-            titleField.clear();
-            descriptionArea.clear();
-            commentArea.clear();
-            productionStudioField.clear();
-            favoriteCheckBox.setSelected(false);
-            pinnedCheckBox.setSelected(false);
-            watchStatus.selectToggle(null);
-            seasons.clear();
-            actors.clear();
-            directors.clear();
-            genreListView.getSelectionModel().clearSelection();
-            dateAddedPicker.setValue(null);
+        else
+        {
+            model.saveToJson();
         }
+
+        viewHandler.openView("main");
     }
-
-    protected Region getRoot(){
-        return root;
-    }
-
-
 }

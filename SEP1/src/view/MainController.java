@@ -454,33 +454,6 @@ public class MainController
     }
   }
 
-  // ----- Midte: knapper under tabellen -----
-  @FXML private void handleNewMovie()
-  {
-    viewHandler.openView("movie");
-  }
-
-  @FXML private void handleNewSeries()
-  {
-    viewHandler.openView("series");
-  }
-
-  @FXML private void handleNewAnime()
-  {
-    viewHandler.openView("anime");
-  }
-
-  @FXML private void handleOpenSelected()
-  {
-    MsaTableData selected = getSelectedRow();
-    if (selected == null)
-    {
-      return;
-    }
-    // TODO: gem rowToMsa.get(selected) i ViewState, og åbn det rigtige vindue
-    setStatus("Åbn \"" + selected.getTitleProperty().get() + "\": vinduet er ikke lavet endnu");
-  }
-
   @FXML private void handleAddToUserList()
   {
     MsaTableData selected = getSelectedRow();
@@ -566,6 +539,47 @@ public class MainController
       {
         setStatus(e.getMessage());
       }
+    }
+  }
+  @FXML private void handleNewMovie()
+  {
+    viewHandler.getViewState().setSelectedMSA(null);
+    viewHandler.openView("movie");
+  }
+
+  @FXML private void handleNewSeries()
+  {
+    viewHandler.getViewState().setSelectedMSA(null);
+    viewHandler.openView("series");
+  }
+
+  @FXML private void handleNewAnime()
+  {
+    viewHandler.getViewState().setSelectedMSA(null);
+    viewHandler.openView("anime");
+  }
+
+  @FXML private void handleOpenSelected()
+  {
+    MsaTableData selected = getSelectedRow();
+    if (selected == null)
+    {
+      return;
+    }
+    MSA msa = rowToMsa.get(selected);
+    viewHandler.getViewState().setSelectedMSA(msa);
+
+    if (msa instanceof Anime)
+    {
+      viewHandler.openView("anime");
+    }
+    else if (msa instanceof Serie)
+    {
+      viewHandler.openView("series");
+    }
+    else
+    {
+      viewHandler.openView("movie");
     }
   }
 }

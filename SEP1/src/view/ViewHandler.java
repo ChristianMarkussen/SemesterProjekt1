@@ -11,6 +11,12 @@ public class ViewHandler
   private Scene currentScene;
   private Stage primaryStage;
   private oversigtModel model;
+  private final ViewState state = new ViewState();
+
+  public ViewState getViewState()
+  {
+    return state;
+  }
 
   // Gemmer controllerne, så hver FXML kun loades én gang
   private MainController mainViewController;

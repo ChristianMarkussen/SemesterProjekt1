@@ -11,5 +11,4 @@ public class AnimeController extends SerieController {
         return new Anime(title, rating, description, comment, releaseYear, favorite, watchStatus, isPinned, productionStudio);   // use your real Anime constructor, see below
     }
 
-
 }
