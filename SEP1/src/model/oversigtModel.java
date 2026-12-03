@@ -5,8 +5,8 @@ import java.util.ArrayList;
 public interface oversigtModel
 {
   /*Title*/
-  void addGrade(MSA msa);
-  void removeGrade(MSA msa);
+  void addMSA(MSA msa);
+  void removeMSA(MSA msa);
   ArrayList<MSA> getAllMSAs();
   int getNumberOfMSAs();
 
