@@ -21,7 +21,7 @@ public class ViewHandler
   // Gemmer controllerne, så hver FXML kun loades én gang
   private MainController mainViewController;
   private AnimeController animeController;
-  private SerieController seriesController;
+  private SeriesController seriesController;
   private MovieController movieController;
 
   public ViewHandler(oversigtModel model)
