@@ -7,7 +7,7 @@ import javafx.collections.transformation.SortedList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Region;
-import model.Model;
+import model.oversigtModel;
 
 import java.util.Comparator;
 import java.util.Optional;
@@ -38,7 +38,7 @@ public class MainController
   @FXML private Label countLabel;
 
   private ViewHandler viewHandler;
-  private Model model;
+  private oversigtModel model;
   private Region root;
 
   private final ObservableList<MsaTableData> allRows = FXCollections.observableArrayList();
@@ -49,7 +49,7 @@ public class MainController
 
   public MainController(){}
 
-  public void init(ViewHandler viewHandler, Model model, Region root){
+  public void init(ViewHandler viewHandler, oversigtModel model, Region root){
     this.viewHandler = viewHandler;
     this.model = model;
     this.root = root;
