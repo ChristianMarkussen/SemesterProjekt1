@@ -10,5 +10,8 @@ import mediator.*;
 
 public class MSADetailController
 {
-
+private ViewHandler viewHandler;
+private Region root;
+private oversigtModel model;
+private ViewState state;
 }
