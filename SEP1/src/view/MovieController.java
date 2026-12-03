@@ -75,7 +75,12 @@ public class MovieController
     @FXML
     private void handleAddActor()
     {
+        String name = actorNameField.getText();
+        ActorType actorType = actorTypeComboBox.getValue();
 
+        Actor actor = new Actor(name, actorType);
+        actorListView.getItems().add(actor);
+        actorNameField.clear();
     }
 
     @FXML
