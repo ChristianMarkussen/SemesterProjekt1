@@ -135,6 +135,10 @@ public class MovieController
 
         actorTypeComboBox.getItems().addAll(ActorType.values());
 
+        actorListView.setItems(actors);
+        directorListView.setItems(directors);
+
+        genreListView.setItems(FXCollections.observableArrayList(Genre.values()));
         genreListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
     }
 
