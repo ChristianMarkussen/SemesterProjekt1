@@ -263,8 +263,7 @@ public class OversigtModelManager implements oversigtModel
         }
         catch (PersistenceException e)
         {
-            // Første gang findes filen ikke: start med en tom oversigt
-            // ANTAGELSE: Oversigt har en konstruktør uden argumenter
+            System.out.println("Indlæsning fejlede: " + e.getMessage());
             return new Oversigt();
         }
     }
