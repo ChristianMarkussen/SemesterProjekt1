@@ -19,8 +19,8 @@ public abstract class MSADetailController
   @FXML protected TextField productionStudioField;
   @FXML protected DatePicker dateAddedPicker;
   @FXML protected CheckBox favoriteCheckBox;
-  @FXML protected RadioButton hasWatchedCheckBox;
-  @FXML protected RadioButton wantToWatchCheckBox;
+  @FXML protected RadioButton hasWatchedRadiobutton;
+  @FXML protected RadioButton wantToWatchRadiobutton;
   @FXML protected CheckBox pinnedCheckBox;
   @FXML protected TextArea descriptionArea;
   @FXML protected TextArea commentArea;
@@ -121,11 +121,11 @@ public abstract class MSADetailController
       msa.setComment(comment);
       msa.setFavorite(favoriteCheckBox.isSelected());
       msa.setPinned(pinnedCheckBox.isSelected());
-      if (hasWatchedCheckBox.isSelected())
+      if (hasWatchedRadiobutton.isSelected())
       {
         msa.setWatchStatus(WatchStatus.hasWatched);
       }
-      else if (wantToWatchCheckBox.isSelected())
+      else if (wantToWatchRadiobutton.isSelected())
       {
         msa.setWatchStatus(WatchStatus.wantToWatch);
       }
@@ -221,8 +221,8 @@ public abstract class MSADetailController
     directorListView.setItems(directors);
 
     ToggleGroup watchStatusGroup = new ToggleGroup();
-    hasWatchedCheckBox.setToggleGroup(watchStatusGroup);
-    wantToWatchCheckBox.setToggleGroup(watchStatusGroup);
+    hasWatchedRadiobutton.setToggleGroup(watchStatusGroup);
+    wantToWatchRadiobutton.setToggleGroup(watchStatusGroup);
 
     reset();
   }
@@ -240,8 +240,8 @@ public abstract class MSADetailController
       releaseYearSpinner.getValueFactory().setValue(Year.now().getValue());
       ratingSpinner.getValueFactory().setValue(5);
       dateAddedPicker.setValue(LocalDate.now());
-      hasWatchedCheckBox.setSelected(false);
-      wantToWatchCheckBox.setSelected(false);
+      hasWatchedRadiobutton.setSelected(false);
+      wantToWatchRadiobutton.setSelected(false);
       pinnedCheckBox.setSelected(false);
       commentArea.clear();
       genreListView.getSelectionModel().clearSelection();
@@ -278,9 +278,9 @@ public abstract class MSADetailController
       }
 
       dateAddedPicker.setValue(msa.getDateAdded());
-      hasWatchedCheckBox.setSelected(
+      hasWatchedRadiobutton.setSelected(
           msa.getWatchStatus() == WatchStatus.hasWatched);
-      wantToWatchCheckBox.setSelected(
+      wantToWatchRadiobutton.setSelected(
           msa.getWatchStatus() == WatchStatus.wantToWatch);
       pinnedCheckBox.setSelected(msa.isPinned());
       commentArea.setText(msa.getComment());
