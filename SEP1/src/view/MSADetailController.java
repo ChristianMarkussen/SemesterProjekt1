@@ -31,28 +31,161 @@ public abstract class MSADetailController
   @FXML protected ListView<Director> directorListView;
   @FXML protected TextField directorNameField;
 
-  @FXML protected void handleSave()
-  {
-  }
-
   @FXML protected void handleCancel()
   {
+    viewHandler.openView("main");
   }
 
   @FXML protected void handleAddActor()
   {
+    String name = actorNameField.getText().trim();
+    ActorType type = actorTypeComboBox.getValue();
+    if (type == null || name.isBlank())
+    {
+      return;
+    }
+    Actor actor = new Actor(name, type);
+    if (!actors.contains(actor))
+    {
+      actors.add(actor);
+    }
+    actorNameField.clear();
   }
 
   @FXML protected void handleRemoveActor()
   {
+    Actor selected = actorListView.getSelectionModel().getSelectedItem();
+    if (selected != null)
+    {
+      actors.remove(selected);
+    }
   }
 
   @FXML protected void handleAddDirector()
   {
+    String name = directorNameField.getText().trim();
+    if (name.isBlank())
+    {
+      return;
+    }
+    Director director = new Director(name);
+    if (!directors.contains(director))
+    {
+      directors.add(director);
+    }
+    directorNameField.clear();
   }
 
   @FXML protected void handleRemoveDirector()
   {
+    Director selected = directorListView.getSelectionModel().getSelectedItem();
+    if (selected != null)
+    {
+      directors.remove(selected);
+    }
+  }
+
+  @FXML protected void handleSave()
+  {
+    String title = titleField.getText().trim();
+    String description = descriptionArea.getText();
+    String comment = commentArea.getText();
+
+    if (title.isBlank())
+    {
+      showError("Titlen må ikke være tom");
+      return;
+    }
+    if (description != null && description.length() > 250)
+    {
+      showError("Beskrivelsen må højst være 250 tegn.");
+      return;
+    }
+    if (comment != null && comment.length() > 100)
+    {
+      showError("Kommentaren må højst være 100 tegn.");
+      return;
+    }
+    MSA msa = state.getSelectedMSA();
+    boolean isNew = (msa == null);
+    if (isNew)
+    {
+      msa = createNew(title);
+    }
+    try
+    {
+      msa.setTitle(title);
+      msa.setReleaseYear(releaseYearSpinner.getValue());
+      msa.setRating(ratingSpinner.getValue());
+      msa.setDescription(description);
+      msa.setComment(comment);
+      msa.setFavorite(favoriteCheckBox.isSelected());
+      msa.setPinned(pinnedCheckBox.isSelected());
+      if (hasWatchedCheckBox.isSelected())
+      {
+        msa.setWatchStatus(WatchStatus.hasWatched);
+      }
+      else if (wantToWatchCheckBox.isSelected())
+      {
+        msa.setWatchStatus(WatchStatus.wantToWatch);
+      }
+      else
+      {
+        msa.setWatchStatus(WatchStatus.noStatus);
+      }
+      String studio = productionStudioField.getText().trim();
+      if (studio.isBlank())
+      {
+        msa.setProductionStudio(null);
+      }
+      else
+      {
+        msa.setProductionStudio(new ProductionStudio(studio));
+      }
+      for (Genre genre : msa.getGenres())
+      {
+        msa.removeGenre(genre);
+      }
+      for (Genre genre : genreListView.getSelectionModel().getSelectedItems())
+      {
+        msa.addGenre(genre);
+      }
+      for (Actor actor : msa.getActors())
+      {
+        msa.removeActor(actor);
+      }
+      for (Actor actor : actors)
+      {
+        msa.addActor(actor);
+      }
+      for (Director director : msa.getDirectors())
+      {
+        msa.removeDirector(director);
+      }
+      for (Director director : directors)
+      {
+        msa.addDirector(director);
+      }
+      saveTypeSpecific(msa);
+      if (isNew)
+      {
+        model.addMSA(msa);
+      }
+      viewHandler.openView("main");
+    }
+    catch (IllegalArgumentException e)
+    {
+      showError(e.getMessage());
+    }
+  }
+
+  private void showError(String message)
+  {
+    Alert alert = new Alert(Alert.AlertType.ERROR);
+    alert.setTitle("Fejl");
+    alert.setHeaderText(null);
+    alert.setContentText(message);
+    alert.showAndWait();
   }
 
   private ViewHandler viewHandler;
@@ -117,6 +250,7 @@ public abstract class MSADetailController
       actorTypeComboBox.getSelectionModel().selectFirst();
       directors.clear();
       directorNameField.clear();
+      clearTypeSpecific();
     }
     else
     {
@@ -162,6 +296,32 @@ public abstract class MSADetailController
       actorTypeComboBox.getSelectionModel().selectFirst();
       directors.setAll(msa.getDirectors());
       directorNameField.clear();
+      fillTypeSpecific(msa);
     }
   }
+
+  public Region getRoot()
+  {
+    return root;
+  }
+
+  protected ViewHandler getViewHandler()
+  {
+    return viewHandler;
+  }
+
+  protected oversigtModel getModel()
+  {
+    return model;
+  }
+
+  protected ViewState getState()
+  {
+    return state;
+  }
+
+  protected abstract MSA createNew(String title);
+  protected abstract void clearTypeSpecific();
+  protected abstract void fillTypeSpecific(MSA msa);
+  protected abstract void saveTypeSpecific(MSA msa);
 }
