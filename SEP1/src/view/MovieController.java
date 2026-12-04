@@ -21,29 +21,21 @@ public class MovieController
     @FXML private Spinner<Integer> ratingSpinner;
     @FXML private TextField productionStudioField;
     @FXML private DatePicker dateAddedPicker;
-
     @FXML private CheckBox favoriteCheckBox;
     @FXML private RadioButton hasWatchedRadiobutton;
     @FXML private RadioButton wantToWatchRadiobutton;
     @FXML private CheckBox pinnedCheckBox;
-
     @FXML private TextArea descriptionArea;
     @FXML private TextArea commentArea;
-
     @FXML private Spinner<Integer> runtimeSpinner;
-
     @FXML private ListView<Genre> genreListView;
-
     @FXML private ListView<Actor> actorListView;
     @FXML private TextField actorNameField;
     @FXML private ComboBox<ActorType> actorTypeComboBox;
-
     @FXML protected ToggleGroup watchStatus;
-
     @FXML private ListView<Director> directorListView;
     @FXML private TextField directorNameField;
 
-    protected ObservableList<Season> seasons = FXCollections.observableArrayList();
     protected ObservableList<Actor> actors = FXCollections.observableArrayList();
     protected ObservableList<Director> directors = FXCollections.observableArrayList();
 
@@ -73,6 +65,10 @@ public class MovieController
         {
             clearFields();
         }
+    }
+
+    public Region getRoot(){
+        return root;
     }
 
     protected void fillFieldsFrom(Movie m)
@@ -125,9 +121,6 @@ public class MovieController
         dateAddedPicker.setValue(LocalDate.now());
     }
 
-    public Region getRoot(){
-        return root;
-    }
 
     @FXML
     private void initialize()
@@ -265,6 +258,7 @@ public class MovieController
             movie.setPinned(isPinned);
             movie.setProductionStudio(productionStudio);
             movie.setWatchStatus(status);
+            movie.setRuntime(runtime);
 
             for (Genre g : new ArrayList<>(movie.getGenres())) movie.removeGenre(g);
             for (Genre g : genreListView.getSelectionModel().getSelectedItems()) movie.addGenre(g);
