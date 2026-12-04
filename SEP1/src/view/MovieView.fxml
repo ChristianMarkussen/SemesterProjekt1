@@ -25,6 +25,7 @@
 <!-- Vindue til en film (Movie).
      Controlleren ligger i pakken view. -->
 <?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <BorderPane xmlns="http://javafx.com/javafx/17"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="view.MovieController"
@@ -72,9 +73,14 @@
 
                 <HBox spacing="12.0">
                     <CheckBox fx:id="favoriteCheckBox" text="Favorit"/>
-                    <RadioButton fx:id="hasWatchedCheckBox" text="Har set"/>
-                    <RadioButton fx:id="wantToWatchCheckBox" text="Vil se"/>
                     <CheckBox fx:id="pinnedCheckBox" text="Fastgjort"/>
+                    <RadioButton fx:id="hasWatchedRadiobutton" text="Har set">
+                        <toggleGroup>
+                            <ToggleGroup fx:id="watchStatus"/>
+                        </toggleGroup>
+                    </RadioButton>
+                    <RadioButton fx:id="wantToWatchRadiobutton" text="Vil se" toggleGroup="$watchStatus"/>
+
                 </HBox>
 
                 <Label text="Beskrivelse:"/>

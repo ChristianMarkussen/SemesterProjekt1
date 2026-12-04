@@ -23,8 +23,8 @@ public class MovieController
     @FXML private DatePicker dateAddedPicker;
 
     @FXML private CheckBox favoriteCheckBox;
-    @FXML private RadioButton hasWatchedCheckBox;
-    @FXML private RadioButton wantToWatchCheckBox;
+    @FXML private RadioButton hasWatchedRadiobutton;
+    @FXML private RadioButton wantToWatchRadiobutton;
     @FXML private CheckBox pinnedCheckBox;
 
     @FXML private TextArea descriptionArea;
@@ -89,12 +89,12 @@ public class MovieController
         ProductionStudio studio = m.productionStudio();
         productionStudioField.setText(studio == null ? "" : studio.getName());
 
-        switch (m.getWatchStatus())
+        /*switch (m.getWatchStatus())
         {
             case wantToWatch -> wantToWatchCheckBox.setSelected(true);
             case hasWatched -> hasWatchedCheckBox.setSelected(true);
             default -> watchStatus.selectToggle(null);
-        }
+        }*/
 
         actors.setAll(m.getActors());
         directors.setAll(m.getDirectors());
@@ -147,7 +147,7 @@ public class MovieController
 
         actorTypeComboBox.getItems().addAll(ActorType.values());
 
-        hasWatchedCheckBox.setOnAction(event ->
+        /*hasWatchedCheckBox.setOnAction(event ->
         {
             if (hasWatchedCheckBox.isSelected())
             {
@@ -161,7 +161,7 @@ public class MovieController
             {
                 hasWatchedCheckBox.setSelected(false);
             }
-        });
+        });*/
     }
 
     private void showError(String message)
@@ -244,9 +244,9 @@ public class MovieController
             boolean favorite = favoriteCheckBox.isSelected();
             boolean isPinned = pinnedCheckBox.isSelected();
 
-            WatchStatus status = wantToWatchCheckBox.isSelected() ? WatchStatus.wantToWatch
-                : hasWatchedCheckBox.isSelected() ? hasWatched
-                : WatchStatus.noStatus;
+            WatchStatus status = wantToWatchRadiobutton.isSelected() ? WatchStatus.wantToWatch
+                    : hasWatchedRadiobutton.isSelected() ? WatchStatus.hasWatched
+                    : WatchStatus.noStatus;
 
             String studioName = productionStudioField.getText().trim();
             ProductionStudio productionStudio = studioName.isEmpty() ? null : new ProductionStudio(studioName);
