@@ -89,12 +89,11 @@ public class MovieController
         ProductionStudio studio = m.productionStudio();
         productionStudioField.setText(studio == null ? "" : studio.getName());
 
-        /*switch (m.getWatchStatus())
-        {
-            case wantToWatch -> wantToWatchCheckBox.setSelected(true);
-            case hasWatched -> hasWatchedCheckBox.setSelected(true);
+        switch (m.getWatchStatus()) {
+            case wantToWatch -> wantToWatchRadiobutton.setSelected(true);
+            case hasWatched -> hasWatchedRadiobutton.setSelected(true);
             default -> watchStatus.selectToggle(null);
-        }*/
+        }
 
         actors.setAll(m.getActors());
         directors.setAll(m.getDirectors());
@@ -250,9 +249,10 @@ public class MovieController
 
             String studioName = productionStudioField.getText().trim();
             ProductionStudio productionStudio = studioName.isEmpty() ? null : new ProductionStudio(studioName);
+            int runtime = runtimeSpinner.getValue();
 
             Movie movie = (movieBeingEdited == null)
-                ? createNewMovie(movieBeingEdited.getRuntime(), title, rating, description, comment, releaseYear,
+                ? createNewMovie(runtime, title, rating, description, comment, releaseYear,
                 favorite, status, isPinned, productionStudio)
                 : movieBeingEdited;
 

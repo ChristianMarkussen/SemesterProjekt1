@@ -276,7 +276,6 @@ public abstract class SerieController
         serie.setFavorite(favorite);
         serie.setPinned(isPinned);
         serie.setProductionStudio(productionStudio);
-        // ANTAGELSE: Serie har setWatchStatus
         serie.setWatchStatus(status);
 
         for (Season s : new ArrayList<>(serie.getSeasons())) serie.removeSeason(s);
