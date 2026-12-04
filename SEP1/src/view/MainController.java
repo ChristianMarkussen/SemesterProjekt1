@@ -94,9 +94,8 @@ public class MainController
     return root;
   }
 
-  // =====================================================
+
   //  Opsætning (kaldes én gang fra init)
-  // =====================================================
 
   private void setupTable()
   {
@@ -144,17 +143,13 @@ public class MainController
         });
   }
 
-  // =====================================================
   //  Hentning af data fra modellen
-  // =====================================================
-
   private void loadLists()
   {
     String selected = namedListView.getSelectionModel().getSelectedItem();
     namedListView.getItems().clear();
     for (NamedList list : model.getAllList())
     {
-      // ANTAGELSE: NamedList har getName()
       namedListView.getItems().add(list.getName());
     }
     if (selected != null && namedListView.getItems().contains(selected))
@@ -171,7 +166,6 @@ public class MainController
     NamedList list = findList(namedListView.getSelectionModel().getSelectedItem());
     if (list != null)
     {
-      // ANTAGELSE: NamedList har getMSAs(), der returnerer ArrayList<MSA>
       for (MSA msa : list.getMSAs())
       {
         MsaTableData row = toRow(msa);
@@ -185,7 +179,6 @@ public class MainController
 
   private MsaTableData toRow(MSA msa)
   {
-    // ANTAGELSE: MSA har isPinned(), getTitle(), getReleaseYear(), getRating(),
     // getGenres() (liste af Genre) og getDateAdded() (LocalDate)
     StringBuilder genres = new StringBuilder();
     for (Genre genre : msa.getGenres())
@@ -248,10 +241,7 @@ public class MainController
     }
   }
 
-  // =====================================================
   //  Filtrering og sortering
-  // =====================================================
-
   private void applyFilterAndSort()
   {
     String search = searchField.getText() == null
@@ -317,10 +307,6 @@ public class MainController
     return pinnedFirst.thenComparing(byChoice);
   }
 
-  // =====================================================
-  //  Små hjælpemetoder
-  // =====================================================
-
   private void setStatus(String text)
   {
     statusLabel.setText(text);
@@ -379,11 +365,7 @@ public class MainController
     return selected;
   }
 
-  // =====================================================
   //  Eventmetoder (navne = onAction / onKeyReleased i FXML)
-  // =====================================================
-
-  // ----- Top -----
   @FXML private void handleSearch()
   {
     applyFilterAndSort();
@@ -408,7 +390,6 @@ public class MainController
     setStatus("Filtre nulstillet");
   }
 
-  // ----- Venstre: lister -----
   @FXML private void handleAddList()
   {
     String name = newListNameField.getText();
@@ -462,7 +443,7 @@ public class MainController
       return;
     }
 
-    // Tilbyd kun brugerens egne lister
+    // Vis kun brugerens egne lister
     ObservableList<String> userListNames = FXCollections.observableArrayList();
     for (NamedList list : model.getUserList())
     {

@@ -136,24 +136,6 @@ public class MovieController
         actorTypeComboBox.getItems().addAll(ActorType.values());
 
         genreListView.getSelectionModel().setSelectionMode(SelectionMode.MULTIPLE);
-
-        actorTypeComboBox.getItems().addAll(ActorType.values());
-
-        /*hasWatchedCheckBox.setOnAction(event ->
-        {
-            if (hasWatchedCheckBox.isSelected())
-            {
-                wantToWatchCheckBox.setSelected(false);
-            }
-        });
-
-        wantToWatchCheckBox.setOnAction(event ->
-        {
-            if (wantToWatchCheckBox.isSelected())
-            {
-                hasWatchedCheckBox.setSelected(false);
-            }
-        });*/
     }
 
     private void showError(String message)

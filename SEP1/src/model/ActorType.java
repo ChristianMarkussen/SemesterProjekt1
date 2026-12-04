@@ -16,4 +16,8 @@ public enum ActorType
   {
     return displayName;
   }
+  @Override public String toString()
+  {
+    return displayName;
+  }
 }
