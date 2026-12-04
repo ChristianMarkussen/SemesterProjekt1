@@ -9,10 +9,11 @@ public class OversigtModelManager implements oversigtModel
 {
     private Oversigt oversigt;
     private final String filePath = "data.json";
-    private final OversigtPersistence persistence = new JsonFileOversigtPersistence(filePath);
+    private final OversigtPersistence persistence;
 
     public OversigtModelManager()
     {
+        persistence = new JsonFileOversigtPersistence(filePath);
         oversigt = loadFromJson();
     }
 

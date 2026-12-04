@@ -74,12 +74,12 @@
                 <HBox spacing="12.0">
                     <CheckBox fx:id="favoriteCheckBox" text="Favorit"/>
                     <CheckBox fx:id="pinnedCheckBox" text="Fastgjort"/>
-                    <RadioButton fx:id="hasWatchedCheckBox" text="Har set">
+                    <RadioButton fx:id="hasWatchedRadiobutton" text="Har set">
                         <toggleGroup>
                             <ToggleGroup fx:id="watchStatus"/>
                         </toggleGroup>
                     </RadioButton>
-                    <RadioButton fx:id="wantToWatchCheckBox" text="Vil se" toggleGroup="$watchStatus"/>
+                    <RadioButton fx:id="wantToWatchRadiobutton" text="Vil se" toggleGroup="$watchStatus"/>
 
                 </HBox>
 

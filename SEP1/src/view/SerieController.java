@@ -52,7 +52,7 @@ public abstract class SerieController
         releaseYearSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
             1900, LocalDate.now().getYear(), LocalDate.now().getYear(), 1));
         ratingSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 10, 5, 1));
-        newEpisodesSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 500, 12));
+        newEpisodesSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 2500, 12));
         newAvgRuntimeSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 51420, 20));
 
         genreListView.setItems(FXCollections.observableArrayList(Genre.values()));
