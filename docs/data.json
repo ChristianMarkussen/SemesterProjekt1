@@ -1,0 +1,785 @@
+{
+  "msas": [
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 50,
+          "episodes": 7
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 50,
+          "episodes": 13
+        },
+        {
+          "seasonNumber": 3,
+          "avgRunTime": 50,
+          "episodes": 13
+        },
+        {
+          "seasonNumber": 4,
+          "avgRunTime": 50,
+          "episodes": 13
+        },
+        {
+          "seasonNumber": 5,
+          "avgRunTime": 50,
+          "episodes": 16
+        }
+      ],
+      "title": "Breaking Bad",
+      "rating": 9,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2008,
+      "favorite": true,
+      "isPinned": true,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Vince Gilligan"
+        }
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime",
+        "Psychological"
+      ],
+      "actors": [
+        {
+          "name": "Bryan Cranston",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Aaron Paul",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Anna Gunn",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Series"
+    },
+    {
+      "runtime": 149,
+      "title": "Avengers: Infinity War",
+      "rating": 8,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2018,
+      "favorite": false,
+      "isPinned": true,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "Anthony Russo"
+        },
+        {
+          "name": "Joe Russo"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Science_fiction",
+        "Superhero"
+      ],
+      "actors": [
+        {
+          "name": "Robert Downey Jr.",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Chris Hemsworth",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Mark Ruffalo",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 169,
+      "title": "Saving Private Ryan",
+      "rating": 7,
+      "description": "",
+      "comment": "",
+      "releaseYear": 1998,
+      "favorite": false,
+      "isPinned": true,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "Steven Spielberg"
+        }
+      ],
+      "genres": [
+        "Historical_fiction"
+      ],
+      "actors": [
+        {
+          "name": "Tom Hanks",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Matt Damon",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 90,
+      "title": "Resident Evil",
+      "rating": 7,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2026,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Zach Cregger"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Horror",
+        "Thriller",
+        "Post_apocalyptic"
+      ],
+      "actors": [
+        {
+          "name": "Austin Abrams",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Zach Cherry",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Kali Reis",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 130,
+      "title": "Green Book",
+      "rating": 9,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2018,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Peter Farrelly"
+        }
+      ],
+      "genres": [
+        "Drama"
+      ],
+      "actors": [
+        {
+          "name": "Viggo Mortensen",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Mahershala Ali",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Linda Cardellini",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 127,
+      "title": "Hereditary",
+      "rating": 8,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2018,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Ari Aster"
+        }
+      ],
+      "genres": [
+        "Horror",
+        "Thriller",
+        "Religious"
+      ],
+      "actors": [
+        {
+          "name": "Toni Collette",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Milly Shaprio",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Gabriel Byrne",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 148,
+      "title": "Midsommar",
+      "rating": 8,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2019,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Ari Aster"
+        }
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Psychological",
+        "Dystopian"
+      ],
+      "actors": [
+        {
+          "name": "Florence Pugh",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Jack Reynor",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Vilhelm Blomgren",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 90,
+      "title": "Mickey 17",
+      "rating": 8,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2025,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Bong Joon Ho"
+        }
+      ],
+      "genres": [
+        "Comedy",
+        "Science_fiction",
+        "Adventure"
+      ],
+      "actors": [
+        {
+          "name": "Robert Pattinson",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 25,
+          "episodes": 9
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 25,
+          "episodes": 9
+        }
+      ],
+      "title": "Arcane",
+      "rating": 9,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2021,
+      "favorite": true,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [],
+      "genres": [
+        "Science_fiction",
+        "Fantasy",
+        "Animation",
+        "Dystopian"
+      ],
+      "actors": [
+        {
+          "name": "Kevin Alejandro",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Hailee Steinfeld",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Ella Purnell",
+          "actorType": "voiceActor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Series"
+    },
+    {
+      "runtime": 165,
+      "title": "Interstellar",
+      "rating": 10,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2014,
+      "favorite": true,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [
+        {
+          "name": "Christopher Nolan"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Science_fiction",
+        "Adventure"
+      ],
+      "actors": [
+        {
+          "name": "Matthew McConaughey",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Anne Hathaway",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Jessica Chastain",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 20,
+          "episodes": 6
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 20,
+          "episodes": 22
+        },
+        {
+          "seasonNumber": 3,
+          "avgRunTime": 21,
+          "episodes": 23
+        },
+        {
+          "seasonNumber": 4,
+          "avgRunTime": 20,
+          "episodes": 14
+        },
+        {
+          "seasonNumber": 5,
+          "avgRunTime": 20,
+          "episodes": 26
+        },
+        {
+          "seasonNumber": 6,
+          "avgRunTime": 22,
+          "episodes": 26
+        },
+        {
+          "seasonNumber": 7,
+          "avgRunTime": 19,
+          "episodes": 27
+        },
+        {
+          "seasonNumber": 8,
+          "avgRunTime": 19,
+          "episodes": 24
+        },
+        {
+          "seasonNumber": 9,
+          "avgRunTime": 19,
+          "episodes": 23
+        }
+      ],
+      "title": "The Office",
+      "rating": 9,
+      "description": "A mockumentary on a group of typical office workers, where the workday consists of ego clashes, inappropriate behavior, tedium and romance.",
+      "comment": "",
+      "releaseYear": 2005,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-04",
+      "directors": [],
+      "genres": [
+        "Comedy"
+      ],
+      "actors": [
+        {
+          "name": "Steve Carell",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Jenna Fischer",
+          "actorType": "Actor"
+        },
+        {
+          "name": "John Krasinski",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Series"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 50,
+          "episodes": 8
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 50,
+          "episodes": 9
+        },
+        {
+          "seasonNumber": 3,
+          "avgRunTime": 50,
+          "episodes": 8
+        },
+        {
+          "seasonNumber": 4,
+          "avgRunTime": 50,
+          "episodes": 9
+        },
+        {
+          "seasonNumber": 5,
+          "avgRunTime": 50,
+          "episodes": 8
+        }
+      ],
+      "title": "Stranger Things",
+      "rating": 9,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2016,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "Matt Duffer"
+        },
+        {
+          "name": "Ross Duffer"
+        }
+      ],
+      "genres": [
+        "Science_fiction",
+        "Fantasy",
+        "Thriller"
+      ],
+      "actors": [
+        {
+          "name": "Milly Bobby Brown",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Finn Wolfhard",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Winona Ryder",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Series"
+    },
+    {
+      "runtime": 165,
+      "title": "Django Unchained",
+      "rating": 9,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2012,
+      "favorite": true,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "Quentin Tarantino"
+        }
+      ],
+      "genres": [
+        "Drama",
+        "Western",
+        "Historical_fiction"
+      ],
+      "actors": [
+        {
+          "name": "Jamie Foxx",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Christoph Waltz",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Leonardo DiCaprio",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 20,
+          "episodes": 24
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 20,
+          "episodes": 23
+        },
+        {
+          "seasonNumber": 3,
+          "avgRunTime": 20,
+          "episodes": 12
+        }
+      ],
+      "title": "Jujutsu Kaisen",
+      "rating": 8,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2020,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [],
+      "genres": [
+        "Fantasy",
+        "Animation"
+      ],
+      "actors": [
+        {
+          "name": "Jun\u0027ya Enoki",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Adam McArthur",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Yuma Uchida",
+          "actorType": "voiceActor"
+        }
+      ],
+      "watchStatus": "wantToWatch",
+      "classType": "Anime"
+    },
+    {
+      "runtime": 119,
+      "title": "Carry-On",
+      "rating": 6,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2024,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "Jaume Collet-Serra"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "actors": [
+        {
+          "name": "Taron Egerton",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Jason Bateman",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Sofia Carson",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 112,
+      "title": "The Intouchables",
+      "rating": 9,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2011,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [],
+      "genres": [
+        "Drama",
+        "Comedy",
+        "Biography"
+      ],
+      "actors": [
+        {
+          "name": "Francois Cluzet",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Omar Sy",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 139,
+      "title": "Fight Club",
+      "rating": 10,
+      "description": "",
+      "comment": "",
+      "releaseYear": 1999,
+      "favorite": true,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "David Fincher"
+        }
+      ],
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Psychological"
+      ],
+      "actors": [
+        {
+          "name": "Brad Pitt",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Edward Norton",
+          "actorType": "Actor"
+        },
+        {
+          "name": "Meat Load",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "runtime": 153,
+      "title": "Inglourious Basterds",
+      "rating": 10,
+      "description": "",
+      "comment": "",
+      "releaseYear": 2009,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [
+        {
+          "name": "Quentin Tarantino"
+        }
+      ],
+      "genres": [
+        "Comedy",
+        "War"
+      ],
+      "actors": [
+        {
+          "name": "Brad Pitt",
+          "actorType": "Actor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Movie"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 55,
+          "episodes": 5
+        }
+      ],
+      "title": "Chernobyl",
+      "rating": 9,
+      "description": "In April 1986, the city of Chernobyl in the Soviet Union suffers one of the worst nuclear disasters in the history of mankind. Consequently, many heroes put their lives on the line in the following days, weeks and months.",
+      "comment": "",
+      "releaseYear": 2019,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-05",
+      "directors": [],
+      "genres": [
+        "Drama",
+        "History",
+        "Disaster",
+        "Dystopian"
+      ],
+      "actors": [],
+      "watchStatus": "hasWatched",
+      "classType": "Series"
+    }
+  ],
+  "userLists": []
+}

@@ -138,3 +138,76 @@ html {
     grid-template-columns: repeat(4, 1fr);
   }
 }
+
+/* OVERSIGT */
+caption {
+  text-align: left;
+  font-size: clamp(0.5rem, 2.5vw, 1.8rem);
+  font-weight: bold;
+}
+
+table {
+  /*margin: 30px 5%; BRUGER SAMME MARGIN SOM HJORTS MEN SKIFTER*/
+  max-width: clamp(200px, 75vw, 90vw);
+  margin: auto;
+  line-height: clamp(1.2, 1.5, 2);
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+  overflow-wrap: break-all;
+}
+
+table,
+th,
+td {
+  text-align: left;
+  border-collapse: collapse;
+  border: 1px solid var(--border-color);
+}
+
+th,
+td {
+  padding: clamp(2px, 0.5vw, 7px);
+}
+
+th {
+  font-size: clamp(0.45rem, 1.6vw, 1.5rem);
+  background-color: #c75e46;
+}
+
+td {
+  font-size: clamp(0.32rem, 1vw, 1.2rem);
+}
+
+/*FØRSTE OG HVER ANDEN - HVID*/
+tr:nth-child(odd) {
+  background-color: #f5f5f5;
+}
+
+/*ANDEN OG HVER ANDEN - GRÅ*/
+tr:nth-child(even) {
+  background-color: #e5e4e2;
+}
+
+td:nth-child(7) {
+  font-size: clamp(0.32rem, 1vw, 1.2rem);
+}
+
+.logoImg {
+  max-width: 50px;
+}
+
+.active {
+  text-decoration: underline;
+}
+
+nav a {
+  text-decoration: none;
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0;
+  list-style: none;
+  gap: 4rem;
+}
