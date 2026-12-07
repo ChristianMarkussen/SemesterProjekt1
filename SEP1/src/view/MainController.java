@@ -127,7 +127,7 @@ public class MainController
     sortComboBox.getItems().addAll(
         "Titel (A-Å)", "Titel (Å-A)",
         "År (nyeste først)", "År (ældste først)",
-        "Rating (højeste først)", "Tilføjet (nyeste først)");
+        "Rating (højeste først)", "Rating (laveste først)", "Tilføjet (nyeste først)");
   }
 
   private void setupListView()
@@ -263,7 +263,7 @@ public class MainController
 
   private Comparator<MsaTableData> buildComparator()
   {
-    // Fastgjorte titler (📌) kommer altid først
+    // Fastgjorte titler kommer altid først
     Comparator<MsaTableData> pinnedFirst = Comparator.comparing(
         (MsaTableData row) -> !row.getPinnedProperty().get());
 
@@ -295,6 +295,10 @@ public class MainController
       case "Rating (højeste først)":
         byChoice = Comparator.comparingInt(
             (MsaTableData r) -> r.getRatingProperty().get()).reversed();
+        break;
+      case "Rating (laveste først)":
+        byChoice = Comparator.comparingInt(
+            (MsaTableData r) -> r.getRatingProperty().get());
         break;
       case "Tilføjet (nyeste først)":
         // Virker korrekt, fordi datoen er skrevet som ÅÅÅÅ-MM-DD
