@@ -8,7 +8,7 @@ import model.*;
 public class OversigtModelManager implements oversigtModel
 {
     private Oversigt oversigt;
-    private final String filePath = "data.json";
+    private final String filePath = "docs/data.json";
     private final OversigtPersistence persistence;
 
     public OversigtModelManager()
