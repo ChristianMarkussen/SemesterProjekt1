@@ -205,10 +205,7 @@ td:nth-child(7) {
   font-size: clamp(0.32rem, 1vw, 1.2rem);
 }
 
-.logoImg {
-  max-width: 50px;
-}
-
+/*NAVIGATION*/
 .active {
   text-decoration: underline;
 }
@@ -216,12 +213,24 @@ td:nth-child(7) {
 nav a {
   text-decoration: none;
   display: block;
+  background-color: orange;
+  padding: 1rem;
 }
 
+nav a:hover {
+  /*hover background color*/
+}
+
+nav a.active {
+  /*hover background color*/
+}
+
+/*Generelt for navigation knapperne*/
 nav ul {
   display: flex;
   flex-wrap: wrap;
   padding: 0;
   list-style: none;
-  gap: 4rem;
+  gap: clamp(0.5rem, 2vw, 1rem);
+  font-size: clamp(0.5rem, 2.3vw, 2rem);
 }
