@@ -101,10 +101,9 @@ html {
 
 .portrait {
   display: block;
-  margin: 20px auto 0;
+  margin: 20px auto;
   border-radius: 50%;
   width: 25vh;
-  max-width: 100%;
   aspect-ratio: 1/1;
   border: 2px solid var(--text-color);
 }
