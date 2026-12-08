@@ -4,6 +4,9 @@
   --background-color: #f1f1f1;
   --font-family: georgia, "Times New Roman", Times, serif;
   --border-color: #c4c4c4;
+  --box-background-color: #ece9e2;
+  --header-accent-color: #a8431f;
+  --unused-bar-color: #d6d1c7;
 }
 
 * {
@@ -133,6 +136,7 @@ html {
 
 .icon {
   width: 1.5em;
+  height: 1.5em;
   flex-shrink: 0;
 }
 
@@ -140,16 +144,65 @@ html {
 
 #msaContainer {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: clamp(0.5vw, 12px, 3vw);
   margin-inline: 5vw;
+  margin-block: 1.2rem;
 }
 
 .msaContainer {
-  border-style: solid;
-  border-radius: 12px;
+  border: 2px solid var(--border-color);
+  border-radius: 16px;
   corner-shape: superellipse(1.2);
   cursor: pointer;
+  position: relative;
+  font-family: var(--font-family);
+  background-color: var(--box-background-color);
+}
+
+.msaContainer h3 {
+  margin-top: 1rem;
+  color: var(--header-accent-color);
+  font-weight: bold;
+  font-size: clamp(0.5rem, 1rem, 2rem);
+  font-family: sans-serif;
+}
+
+.msaContainer h2 {
+  font-family: var(--font-family);
+  font-size: clamp(0.5rem, 1.5rem, 2.5rem);
+  margin-block: 1rem;
+  padding: 0.5rem;
+}
+
+.msaContainer .favoriteImg {
+  display: inline;
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  max-width: 20px;
+}
+
+.msaContainer ul {
+  margin: 1rem;
+}
+
+.msaContainer ul li {
+  list-style: none;
+}
+
+.msaContainer li {
+  display: flex;
+  column-gap: 10px;
+  padding: 6px;
+}
+
+.msaContainer p {
+  font-size: clamp(0.5rem, 1rem, 1.5rem);
+}
+
+.msaContainer strong {
+  font-size: clamp(0.8rem, 1.3rem, 1.8rem);
 }
 
 .msaDetails {

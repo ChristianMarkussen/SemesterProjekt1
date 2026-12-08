@@ -8,11 +8,13 @@ fetch("data.json")
       /*MSA BOX*/
       const msaContainer = document.createElement("button");
       msaContainer.classList.add("msaContainer");
+      msaContainer.appendChild(document.createElement("h3")).textContent =
+        msa.classType;
       msaContainer.appendChild(document.createElement("h2")).textContent =
         msa.title;
-      msaContainer.appendChild(document.createElement("p")).textContent =
-        msa.rating + "/10";
+
       const img = document.createElement("img");
+      img.classList.add("favoriteImg");
       if (msa.favorite) {
         img.src = "pictures/starred.png";
       } else {
@@ -20,6 +22,39 @@ fetch("data.json")
       }
       msaContainer.appendChild(img);
 
+      //Opretter unorganized list med rating / længde
+      const ul = document.createElement("ul");
+      const rating = document.createElement("li");
+      const time = document.createElement("li");
+
+      rating.innerHTML += '<img src="pictures/ratingOrange.png" class="icon">'; //Tilføjer icon
+      rating.innerHTML += "<p><strong>" + msa.rating + "</strong>/10</p>"; //Tilføjer rating nummer
+
+      //Beregner længden af Movie ala - 1h 30m
+      let hours = Math.floor(msa.runtime / 60);
+      let minutes = msa.runtime % 60;
+      let length = hours + "h " + minutes + "m";
+
+      //Indsætter længden eller antal episoder
+      if (msa.classType == "Movie") {
+        time.innerHTML += '<img src="pictures/clockOrange.png" class="icon">';
+        time.innerHTML += "<p>" + length + "</p>";
+      } else {
+        time.innerHTML += '<img src="pictures/tvOrange.png" class="icon">';
+        let episodeAmount = 0;
+        for (const season of msa.seasons) {
+          episodeAmount += season.episodes;
+        }
+        time.innerHTML += "<p>" + episodeAmount + " episoder i alt</p>";
+      }
+
+      ul.appendChild(rating);
+      ul.appendChild(time);
+      msaContainer.appendChild(ul);
+
+      //
+      //
+      //
       /*MSA DETAILS POPOVER */
       const msaDetails = document.createElement("dialog");
       msaDetails.classList.add("msaDetails");
@@ -73,9 +108,6 @@ fetch("data.json")
             msa.seasons.length + " Seasons";
         }
       } else {
-        let hours = Math.floor(msa.runtime / 60);
-        let minutes = msa.runtime % 60;
-        let length = hours + "h " + minutes + "m";
         msaDetails.appendChild(document.createElement("p")).textContent =
           length;
       }
@@ -100,7 +132,6 @@ fetch("data.json")
       msaList.appendChild(msaContainer);
     }
   })
-
   .catch((error) => console.error("Error fetching data:", error));
 
 fetch("nav.html")
