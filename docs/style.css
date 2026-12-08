@@ -2,7 +2,7 @@
   --text-color: #333;
   --accent-color: #ff6947;
   --background-color: #f1f1f1;
-  --font-family: "Arial", sans-serif;
+  --font-family: georgia, "Times New Roman", Times, serif;
   --border-color: #c4c4c4;
 }
 
@@ -16,6 +16,12 @@ body {
   color: var(--text-color);
   font-family: var(--font-family);
   overflow-anchor: none;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
 }
 
 html {
@@ -103,7 +109,7 @@ html {
   display: block;
   margin: 20px auto;
   border-radius: 50%;
-  width: 25vh;
+  width: 45%;
   aspect-ratio: 1/1;
   border: 2px solid var(--text-color);
 }
@@ -159,10 +165,10 @@ html {
 /*NAVIGATION*/
 .active {
   border-bottom: 2px solid var(--accent-color);
-  font-weight: bold;
+  text-shadow: 1px 0px 0px var(--text-color);
 }
 
-#navContainer {
+header {
   position: sticky;
   top: 0;
   z-index: 100;
@@ -199,6 +205,47 @@ nav ul {
   border-bottom: 1px solid var(--border-color);
 }
 
+/*FOOTER*/
+#footerContainer {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+footer {
+  background-color: var(--background-color);
+  border-top: 1px solid var(--border-color);
+  padding: 20px;
+  line-height: 1.5;
+}
+footer ul {
+  justify-content: center;
+  text-align: center;
+  list-style: none;
+  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+}
+
+footer a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+footer a:hover {
+  color: var(--accent-color);
+}
+
+#copyRight {
+  text-align: center;
+  font-size: clamp(0.7rem, 0.8vw, 1rem);
+  padding-top: 7px;
+}
+
+#footerTitle {
+  font-weight: bold;
+  font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+  text-align: center;
+  padding-bottom: 5px;
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -214,11 +261,17 @@ nav ul {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
+  #footerContainer {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 1024px) {
   .contact-section {
     display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #footerContainer {
     grid-template-columns: repeat(4, 1fr);
   }
 }

@@ -114,10 +114,37 @@ fetch("nav.html")
 
     const links = container.querySelectorAll("nav a");
 
-    //Tjekker om linket's filPath er magen til current, hvilket betyder current bliver tilgivet klassen "active" aka underline
+    //Tjekker om linket's filPath er magen til current, hvilket betyder current bliver tilgivet klassen "active"
     for (const link of links) {
       if (link.getAttribute("href") === currentPage) {
         link.classList.add("active");
       }
     }
   });
+
+const footerHTML = `
+  <footer>
+  <div id="footerContainer">
+  <section>
+  <h2 id="footerTitle">Navigation</h2>
+  <ul>
+    <li><a href="index.html">Forside</a></li>
+    <li><a href="kontakt.html">Kontakt</a></li>
+    </ul>
+  </section>
+  </div>
+  <p id="copyRight">&copy; 2026 | Lucas, Christian, Alex, Martin | Semesterprojekt, VIA University College</p>
+  </footer>
+  `;
+
+document.body.insertAdjacentHTML("beforeend", footerHTML);
+
+const currentPage = window.location.pathname.split("/").pop();
+
+const links = document.querySelectorAll("footer a");
+
+for (const link of links) {
+  if (link.getAttribute("href") === currentPage) {
+    link.classList.add("active");
+  }
+}
