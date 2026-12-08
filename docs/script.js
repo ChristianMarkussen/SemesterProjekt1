@@ -127,9 +127,16 @@ const footerHTML = `
   <footer>
   <div id="footerContainer">
   <section>
+  <h2 id="footerTitle">Om projektet</h2>
+  <p>Lorem ipsum defundere fortunes lari, propuna kaliane lapolle mirelle um lajeres.</p>
+  </section>
+  <section>
   <h2 id="footerTitle">Navigation</h2>
   <ul>
     <li><a href="index.html">Forside</a></li>
+    <li><a href="domaenet.html">Om domænet</a></li>
+    <li><a href="oversigt.html">Indhold</a></li>
+    <li><a href="vejledning.html">Brugervejledning</a></li>
     <li><a href="kontakt.html">Kontakt</a></li>
     </ul>
   </section>

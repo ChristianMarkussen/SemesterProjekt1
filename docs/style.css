@@ -22,6 +22,7 @@ body {
 }
 main {
   flex: 1;
+  border-bottom: 1px solid var(--border-color);
 }
 
 html {
@@ -202,7 +203,7 @@ nav ul {
   padding: 0;
   list-style: none;
   gap: clamp(8px, 1.1vw, 30px);
-  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-size: clamp(0.75rem, 1.7vw, 1.2rem);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -214,15 +215,18 @@ nav ul {
 
 footer {
   background-color: var(--background-color);
-  border-top: 1px solid var(--border-color);
   padding: 20px;
   line-height: 1.5;
+  margin-inline: 5%;
 }
 footer ul {
+  display: grid;
+  grid-template-columns: repeat(2, auto);
   justify-content: center;
+  gap: 10px 50px;
   text-align: center;
   list-style: none;
-  font-size: clamp(0.8rem, 1.5vw, 1.2rem);
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
 }
 
 footer a {
@@ -241,10 +245,16 @@ footer a:hover {
 }
 
 #footerTitle {
-  font-weight: bold;
-  font-size: clamp(0.9rem, 1.5vw, 1.3rem);
+  font-family: "Courier New", Courier, monospace, Arial, sans-serif;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
   text-align: center;
   padding-bottom: 5px;
+  letter-spacing: 2px;
+}
+footer section p {
+  font-size: clamp(0.7rem, 1vw, 0.8rem);
+  width: 250px;
+  justify-self: center;
 }
 
 @keyframes fadeIn {
