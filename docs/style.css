@@ -184,18 +184,23 @@ td:nth-child(7) {
 
 /*NAVIGATION*/
 .active {
-  border-color: var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+  font-weight: bold;
+}
+
+#navContainer {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--background-color);
 }
 
 nav a {
   text-decoration: none;
   display: block;
-  background-color: #ece9df;
   color: var(--text-color);
-  padding: 3px 10px;
-  border-radius: 10px;
-  border: 2px solid var(--border-color);
-  margin-block: 10px;
+  padding: 5px;
+  margin: 10px;
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -205,7 +210,7 @@ nav a {
 
 nav a:hover {
   transform: translateY(3px);
-  box-shadow: 0 2px 3px var(--accent-color);
+  box-shadow: 0 2px 0px var(--accent-color);
 }
 
 /*Generelt for navigation knapperne*/
@@ -216,7 +221,7 @@ nav ul {
   padding: 0;
   list-style: none;
   gap: clamp(8px, 1.1vw, 30px);
-  font-size: clamp(0.8rem, 2vw, 2rem);
+  font-size: clamp(1rem, 2vw, 1.5rem);
   border-bottom: 1px solid var(--border-color);
 }
 
