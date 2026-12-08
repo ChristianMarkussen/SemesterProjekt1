@@ -1,30 +1,57 @@
 fetch("data.json")
   .then((response) => response.json())
   .then((data) => {
-    const msaList = document.querySelector("#user-table");
+    const msaList = document.querySelector("#msaContainer");
 
+    let popoverID = 0;
     for (const msa of data.msas) {
-      const tr = document.createElement("tr");
+      /*MSA BOX*/
+      const msaContainer = document.createElement("button");
+      msaContainer.appendChild(document.createElement("h2")).textContent =
+        msa.title;
+      msaContainer.appendChild(document.createElement("p")).textContent =
+        msa.rating + "/10";
+      const img = document.createElement("img");
+      if (msa.favorite) {
+        //img.src = "pictures/heart.png";
+      } else {
+        //img.src = "pictures/heart-empty.png";
+      }
+      msaContainer.appendChild(img);
 
-      tr.appendChild(document.createElement("td")).textContent = msa.title;
-      tr.appendChild(document.createElement("td")).textContent = msa.rating;
-      tr.appendChild(document.createElement("td")).textContent = msa.classType;
+      /*MSA DETAILS POPOVER */
+      const msaDetails = document.createElement("dialog");
+      msaDetails.popover = "auto";
+      msaDetails.id = "msaDetails" + popoverID;
 
-      tr.appendChild(document.createElement("td")).textContent = msa.favorite;
+      msaDetails.appendChild(document.createElement("h2")).textContent =
+        msa.title;
+      msaDetails.appendChild(document.createElement("p")).textContent =
+        msa.rating + "/10";
+      msaDetails.appendChild(document.createElement("p")).textContent =
+        msa.classType;
+      const favorite = document.createElement("img");
+      if (msa.favorite) {
+        //favorite.src = "pictures/heart.png";
+      } else {
+        //favorite.src = "pictures/heart-empty.png";
+      }
+      msaDetails.appendChild(favorite);
 
-      //Directors
+      /*DIRECTORS*/
       let directors = "";
       for (const director of msa.directors) {
         directors += director.name + ", ";
       }
       directors = directors.slice(0, -2); // Tager alt fra 0 -> -2, som er alt fra start til anden sidste, hvilket tager alt optil sidste komma
-      tr.appendChild(document.createElement("td")).textContent = directors;
+      msaDetails.appendChild(document.createElement("p")).textContent =
+        directors;
 
-      //Genres
-      tr.appendChild(document.createElement("td")).textContent =
+      /*Genre*/
+      msaDetails.appendChild(document.createElement("p")).textContent =
         msa.genres.join(", ");
 
-      // Actors
+      /*Actors*/
       let actors = "";
       for (const actor of msa.actors) {
         actorType = actor.actorType === "Actor" ? "Actor" : "Voice Actor"; //hvis actorType er Actor så "Actor ellers Voice Actor"
@@ -32,35 +59,43 @@ fetch("data.json")
         actors += actor.name + ", " + actorType + " - ";
       }
       actors = actors.slice(0, -2); // Tager alt fra 0 -> -2, som er alt fra start til anden sidste, hvilket tager alt optil sidste komma
-      tr.appendChild(document.createElement("td")).textContent = actors;
+      msaDetails.appendChild(document.createElement("p")).textContent = actors;
 
-      //Watch Status
-      if (msa.watchStatus === "hasWatched") {
-        tr.appendChild(document.createElement("td")).textContent = "Watched";
-      } else if (msa.watchStatus === "wantToWatch") {
-        tr.appendChild(document.createElement("td")).textContent =
-          "Want to Watch";
-      } else {
-        tr.appendChild(document.createElement("td")).textContent = "No Status";
-      }
-
-      //Length
+      /*RUNTIME / LENGTH*/
       if (msa.runtime == null) {
         if (msa.seasons.length == 1) {
-          tr.appendChild(document.createElement("td")).textContent =
+          msaDetails.appendChild(document.createElement("p")).textContent =
             msa.seasons.length + " Season";
         } else {
-          tr.appendChild(document.createElement("td")).textContent =
+          msaDetails.appendChild(document.createElement("p")).textContent =
             msa.seasons.length + " Seasons";
         }
       } else {
         let hours = Math.floor(msa.runtime / 60);
         let minutes = msa.runtime % 60;
         let length = hours + "h " + minutes + "m";
-        tr.appendChild(document.createElement("td")).textContent = length;
+        msaDetails.appendChild(document.createElement("p")).textContent =
+          length;
       }
 
-      msaList.appendChild(tr);
+      /*WATCH STATUS*/
+      if (msa.watchStatus === "hasWatched") {
+        msaDetails.appendChild(document.createElement("p")).textContent =
+          "Watched";
+      } else if (msa.watchStatus === "wantToWatch") {
+        msaDetails.appendChild(document.createElement("p")).textContent =
+          "Want to Watch";
+      } else {
+        msaDetails.appendChild(document.createElement("p")).textContent =
+          "No Status";
+      }
+
+      //Alle ting som skal gøres hver runde, fx id++ (popoverID)
+      msaContainer.popoverTargetElement = msaDetails;
+      popoverID++;
+      document.body.appendChild(msaDetails);
+
+      msaList.appendChild(msaContainer);
     }
   })
 
