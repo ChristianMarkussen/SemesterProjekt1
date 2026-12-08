@@ -148,6 +148,7 @@ html {
   border-style: solid;
   border-radius: 12px;
   corner-shape: superellipse(1.2);
+  cursor: pointer;
 }
 
 .msaDetails {

@@ -110,8 +110,9 @@ fetch("nav.html")
     container.innerHTML = html;
 
     //Tjek currentpage
-    const currentPage = window.location.pathname.split("/").pop();
-
+    const currentPage = decodeURIComponent(
+      window.location.pathname.split("/").pop() || "index.html",
+    );
     const links = container.querySelectorAll("nav a");
 
     //Tjekker om linket's filPath er magen til current, hvilket betyder current bliver tilgivet klassen "active"
@@ -139,8 +140,9 @@ const footerHTML = `
 
 document.body.insertAdjacentHTML("beforeend", footerHTML);
 
-const currentPage = window.location.pathname.split("/").pop();
-
+const currentPage = decodeURIComponent(
+  window.location.pathname.split("/").pop() || "index.html",
+);
 const links = document.querySelectorAll("footer a");
 
 for (const link of links) {
