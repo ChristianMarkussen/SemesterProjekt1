@@ -1,6 +1,6 @@
 :root {
   --text-color: #333;
-  --accent-color: #ff5b3590;
+  --accent-color: #ff6947;
   --background-color: #f1f1f1;
   --font-family: "Arial", sans-serif;
   --border-color: #c4c4c4;
@@ -15,6 +15,7 @@
 body {
   color: var(--text-color);
   font-family: var(--font-family);
+  overflow-anchor: none;
 }
 
 html {
@@ -129,30 +130,6 @@ html {
   flex-shrink: 0;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@media (min-width: 768px) {
-  .contact-section {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 1024px) {
-  .contact-section {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
 /* OVERSIGT */
 caption {
   text-align: left;
@@ -184,7 +161,7 @@ td {
 
 th {
   font-size: clamp(0.45rem, 1.6vw, 1.5rem);
-  background-color: #c75e46;
+  background-color: var(--accent-color);
 }
 
 td {
@@ -207,30 +184,67 @@ td:nth-child(7) {
 
 /*NAVIGATION*/
 .active {
-  text-decoration: underline;
+  border-bottom: 2px solid var(--accent-color);
+  font-weight: bold;
+}
+
+#navContainer {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--background-color);
 }
 
 nav a {
   text-decoration: none;
   display: block;
-  background-color: orange;
-  padding: 1rem;
+  color: var(--text-color);
+  padding: 5px;
+  margin: 10px;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease,
+    background-color 0.3s ease;
 }
 
 nav a:hover {
-  /*hover background color*/
-}
-
-nav a.active {
-  /*hover background color*/
+  transform: translateY(3px);
+  box-shadow: 0 2px 0px var(--accent-color);
 }
 
 /*Generelt for navigation knapperne*/
 nav ul {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   padding: 0;
   list-style: none;
-  gap: clamp(0.5rem, 2vw, 1rem);
-  font-size: clamp(0.5rem, 2.3vw, 2rem);
+  gap: clamp(8px, 1.1vw, 30px);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  border-bottom: 1px solid var(--border-color);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (min-width: 768px) {
+  .contact-section {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .contact-section {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
