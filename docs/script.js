@@ -7,20 +7,22 @@ fetch("data.json")
     for (const msa of data.msas) {
       /*MSA BOX*/
       const msaContainer = document.createElement("button");
+      msaContainer.classList.add("msaContainer");
       msaContainer.appendChild(document.createElement("h2")).textContent =
         msa.title;
       msaContainer.appendChild(document.createElement("p")).textContent =
         msa.rating + "/10";
       const img = document.createElement("img");
       if (msa.favorite) {
-        //img.src = "pictures/heart.png";
+        img.src = "pictures/starred.png";
       } else {
-        //img.src = "pictures/heart-empty.png";
+        img.src = "pictures/star-empty.png";
       }
       msaContainer.appendChild(img);
 
       /*MSA DETAILS POPOVER */
       const msaDetails = document.createElement("dialog");
+      msaDetails.classList.add("msaDetails");
       msaDetails.popover = "auto";
       msaDetails.id = "msaDetails" + popoverID;
 
@@ -32,9 +34,9 @@ fetch("data.json")
         msa.classType;
       const favorite = document.createElement("img");
       if (msa.favorite) {
-        //favorite.src = "pictures/heart.png";
+        favorite.src = "pictures/starred.png";
       } else {
-        //favorite.src = "pictures/heart-empty.png";
+        favorite.src = "pictures/star-empty.png";
       }
       msaDetails.appendChild(favorite);
 
