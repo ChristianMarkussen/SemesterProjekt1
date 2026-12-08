@@ -15,6 +15,7 @@
 body {
   color: var(--text-color);
   font-family: var(--font-family);
+  overflow-anchor: none;
 }
 
 html {
@@ -213,8 +214,9 @@ td:nth-child(7) {
 nav a {
   text-decoration: none;
   display: block;
-  background-color: orange;
+  background-color: var(--accent-color);
   padding: 1rem;
+  color: var(--text-color);
 }
 
 nav a:hover {
