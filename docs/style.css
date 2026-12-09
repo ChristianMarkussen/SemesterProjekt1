@@ -7,6 +7,7 @@
   --box-background-color: #ece9e2;
   --header-accent-color: #a8431f;
   --unused-bar-color: #d6d1c7;
+  --box-background-color: #efede9;
 }
 
 * {
@@ -159,6 +160,77 @@ html {
 }
 .aboutUsBox h3 {
   padding-bottom: 8px;
+}
+
+/*DOMAENE SIDE*/
+.domain-intro-div::before {
+  content: "";
+  display: block;
+  min-width: 180px;
+  width: 25%;
+  height: 3px;
+  background-color: var(--accent-color);
+  margin: 10px 0;
+}
+
+.domain-intro {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 30px 5%;
+  line-height: 1.5;
+  gap: 30px;
+}
+
+.domain-intro img {
+  display: flex;
+  width: 80%;
+  justify-self: center;
+  border: 2px solid var(--border-color);
+}
+
+.domain-button {
+  display: inline-block;
+  padding: 10px;
+  background-color: var(--accent-color);
+  width: fit-content;
+  border-radius: 2rem;
+  margin-block: 15px;
+  border: 2px solid var(--text-color);
+  box-shadow: 1px 1px var(--text-color);
+  transition: ease 0.3s;
+}
+.domain-intro a {
+  text-decoration: none;
+  color: var(--text-color);
+}
+
+.domain-button:hover {
+  box-shadow: 0 5px 10px var(--accent-color);
+  background-color: var(--accent-color);
+  transform: translateY(-4px);
+}
+
+.domain-section2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 30px 5%;
+  line-height: 1.5;
+  gap: 30px;
+}
+
+.domain-section2 ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: auto;
+}
+.domain-section2 ul li {
+  gap: 15px;
+  display: flex;
+
+  border: 1px solid;
+  padding: 10px;
+  border-radius: 10px;
 }
 
 /* OVERSIGT */
@@ -367,5 +439,12 @@ footer section p {
   }
   .aboutUsBoxSection {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .domain-intro {
+    grid-template-columns: 1fr 1fr;
+  }
+  .domain-intro img {
+    width: 90%;
+    margin-left: auto;
   }
 }
