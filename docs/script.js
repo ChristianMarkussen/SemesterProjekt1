@@ -27,7 +27,7 @@ fetch("data.json")
       const rating = document.createElement("li");
       const time = document.createElement("li");
 
-      rating.innerHTML += '<img src="pictures/ratingOrange.png" class="icon">'; //Tilføjer icon
+      rating.innerHTML += '<img src="pictures/rangeOrange.png" class="icon">'; //Tilføjer icon
       rating.innerHTML += "<p><strong>" + msa.rating + "</strong>/10</p>"; //Tilføjer rating nummer
 
       //Beregner længden af Movie ala - 1h 30m
@@ -61,12 +61,78 @@ fetch("data.json")
       msaDetails.popover = "auto";
       msaDetails.id = "msaDetails" + popoverID;
 
+      let watchStatus = "";
+      if (msa.watchStatus == "hasWatched") {
+        watchStatus = "Watched";
+      } else if (msa.watchStatus == "wantToWatch") {
+        watchStatus = "Want to Watch";
+      } else {
+        watchStatus = "No Status";
+      }
+
+      msaDetails.innerHTML +=
+        "<h3>" + msa.classType + "</h3><h3>" + watchStatus + "</h3>"; //Sætter Movie & Watch Status
       msaDetails.appendChild(document.createElement("h2")).textContent =
         msa.title;
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        msa.rating + "/10";
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        msa.classType;
+
+      /*RATING BAR*/
+      let ratingBar =
+        '<div class="ratingBar" role="img" aria-label="Rating ' +
+        msa.rating +
+        ' out of 10">';
+      for (let i = 0; i < 10; i++) {
+        if (i < msa.rating) {
+          ratingBar += '<span class="filled"></span>';
+        } else {
+          ratingBar += "<span></span>";
+        }
+      }
+      ratingBar += "</div>";
+
+      /*RUNTIME ELLER EPISODER*/
+      let lengthLabel = "";
+      let lengthValue = "";
+      if (msa.classType == "Movie") {
+        lengthLabel = "Runtime";
+        lengthValue = length; // bruger "length" fra linje 36, fx "2h 49m"
+      } else {
+        lengthLabel = "Episodes";
+        let episodeTotal = 0;
+        for (const season of msa.seasons) {
+          episodeTotal += season.episodes;
+        }
+        lengthValue = episodeTotal + " episodes";
+      }
+
+      /*DETAIL BOKSE: Rating, Runtime/Episodes, Genre*/
+      const detailBoxContainer = document.createElement("div");
+      detailBoxContainer.classList.add("msa-detailer-container");
+      detailBoxContainer.innerHTML =
+        '<div class="msa-detailer-box">' +
+        "<h4>Rating</h4>" +
+        "<p><strong>" +
+        msa.rating +
+        "</strong>/10</p>" +
+        ratingBar +
+        "</div>" +
+        '<div class="msa-detailer-box">' +
+        "<h4>" +
+        lengthLabel +
+        "</h4>" +
+        "<p><strong>" +
+        lengthValue +
+        "</strong></p>" +
+        "</div>" +
+        '<div class="msa-detailer-box">' +
+        "<h4>Genre</h4>" +
+        "<p><strong>" +
+        msa.genres.join(", ").replaceAll("_", " ") +
+        "</strong></p>" +
+        "</div>";
+
+      msaDetails.appendChild(detailBoxContainer);
+
+      //Favorite
       const favorite = document.createElement("img");
       if (msa.favorite) {
         favorite.src = "pictures/starred.png";
