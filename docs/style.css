@@ -416,9 +416,12 @@ html {
   border: 3px solid var(--border-color);
   border-radius: 18px;
   corner-shape: superellipse(1.5);
-
   width: clamp(100px, 60%, 3000px); /*min, prefered, max*/
   height: fit-content;
+  animation: fadeIn 0.8s ease backwards;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .msa-detailer-container {
