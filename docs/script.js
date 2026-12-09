@@ -159,8 +159,7 @@ const footerHTML = `
   <div id="footerContainer">
   <section>
   <h2 id="footerTitle">Om projektet</h2>
-  <p>Lorem ipsum defundere fortunes lari, propuna kaliane lapolle mirelle um lajeres.</p>
-  </section>
+<p>Vi er fire softwareingeniørstuderende fra VIA UC Horsens, der sammen arbejder på et projekt, hvor vi bruger det, vi har lært på studiet indtil videre.</p>  </section>
   <section>
   <h2 id="footerTitle">Navigation</h2>
   <ul>
