@@ -213,6 +213,97 @@ html {
   max-width: 20px;
 }
 
+.msaDetails .favoriteImg {
+  display: inline;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  max-width: 20px;
+}
+
+.msaDetails h2 {
+  margin-block: 1rem;
+}
+
+/* Director & Cast */
+.msa-detailer-info {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 14px 16px;
+  align-items: center;
+  margin-block: 1.5rem;
+}
+
+.msa-detailer-info h4,
+.msa-detailer-text h4 {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #6b665e;
+}
+
+.msa-detailer-info p {
+  margin: 0;
+  font-size: 18px;
+}
+
+.msa-detailer-cast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.msa-detailer-actor {
+  padding: 6px 12px;
+  border: 1.5px solid #e2dcd2;
+  border-radius: 999px;
+}
+
+.msa-detailer-actor small {
+  color: #6b665e;
+}
+
+/* Description & Comment */
+.msa-detailer-text {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.msa-detailer-description,
+.msa-detailer-comment {
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #f4f0e9;
+}
+
+.msa-detailer-comment {
+  background: #fbf1ec;
+  font-style: italic;
+}
+
+.msa-detailer-text p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.msaDetailsButton {
+  height: 44px;
+  padding: 0 20px;
+  border: 1.5px solid #cfcbc3;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-color);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  margin: auto;
+  margin-block: 0.5rem;
+}
+
 .msaContainer ul {
   margin: 1rem;
 }
@@ -247,19 +338,32 @@ html {
   height: fit-content;
 }
 
-msa-detailer-container {
+.msa-detailer-container {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(1, 1fr);
   gap: 12px;
 }
 
 .msa-detailer-box {
   background: #f4f0e9;
   border-radius: 14px;
+  corner-shape: superellipse(1.2);
   padding: 14px 16px;
   display: flex;
   flex-direction: column;
   gap: 8px;
+}
+
+@media (min-width: 800px) {
+  .msa-detailer-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1500px) {
+  .msa-detailer-container {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }
 
 .msa-detailer-box h4 {

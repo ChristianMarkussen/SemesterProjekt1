@@ -134,6 +134,7 @@ fetch("data.json")
 
       //Favorite
       const favorite = document.createElement("img");
+      favorite.classList.add("favoriteImg");
       if (msa.favorite) {
         favorite.src = "pictures/starred.png";
       } else {
@@ -141,56 +142,84 @@ fetch("data.json")
       }
       msaDetails.appendChild(favorite);
 
-      /*DIRECTORS*/
+      /*DIRECTOR & CAST*/
       let directors = "";
       for (const director of msa.directors) {
         directors += director.name + ", ";
       }
-      directors = directors.slice(0, -2); // Tager alt fra 0 -> -2, som er alt fra start til anden sidste, hvilket tager alt optil sidste komma
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        directors;
+      directors = directors.slice(0, -2); // Fjerner det sidste komma
 
-      /*Genre*/
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        msa.genres.join(", ");
+      let directorLabel = "";
+      if (msa.directors.length == 1) {
+        directorLabel = "Director";
+      } else {
+        directorLabel = "Directors";
+      }
 
-      /*Actors*/
-      let actors = "";
+      let castList = "";
       for (const actor of msa.actors) {
-        actorType = actor.actorType === "Actor" ? "Actor" : "Voice Actor"; //hvis actorType er Actor så "Actor ellers Voice Actor"
-
-        actors += actor.name + ", " + actorType + " - ";
+        let actorType = actor.actorType === "Actor" ? "Actor" : "Voice Actor"; //hvis actorType er Actor så "Actor ellers Voice Actor"
+        castList +=
+          '<span class="msa-detailer-actor">' +
+          actor.name +
+          " <small>" +
+          actorType +
+          "</small></span>";
       }
-      actors = actors.slice(0, -2); // Tager alt fra 0 -> -2, som er alt fra start til anden sidste, hvilket tager alt optil sidste komma
-      msaDetails.appendChild(document.createElement("p")).textContent = actors;
 
-      /*RUNTIME / LENGTH*/
-      if (msa.runtime == null) {
-        if (msa.seasons.length == 1) {
-          msaDetails.appendChild(document.createElement("p")).textContent =
-            msa.seasons.length + " Season";
-        } else {
-          msaDetails.appendChild(document.createElement("p")).textContent =
-            msa.seasons.length + " Seasons";
-        }
+      const infoContainer = document.createElement("div");
+      infoContainer.classList.add("msa-detailer-info");
+      infoContainer.innerHTML =
+        "<h4>" +
+        directorLabel +
+        "</h4>" +
+        "<p>" +
+        directors +
+        "</p>" +
+        "<h4>Cast</h4>" +
+        '<div class="msa-detailer-cast">' +
+        castList +
+        "</div>";
+
+      msaDetails.appendChild(infoContainer);
+
+      /*DESCRIPTION & COMMENT*/
+      let comment = "";
+      if (msa.comment) {
+        comment = msa.comment;
       } else {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          length;
+        comment = "No comment yet";
       }
 
-      /*WATCH STATUS*/
-      if (msa.watchStatus === "hasWatched") {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          "Watched";
-      } else if (msa.watchStatus === "wantToWatch") {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          "Want to Watch";
+      let description = "";
+      if (msa.description) {
+        description = msa.description;
       } else {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          "No Status";
+        description = "No description yet";
       }
+
+      const textContainer = document.createElement("div");
+      textContainer.classList.add("msa-detailer-text");
+      textContainer.innerHTML =
+        '<div class="msa-detailer-description">' +
+        "<h4>Description</h4>" +
+        "<p>" +
+        description +
+        "</p>" +
+        "</div>" +
+        '<div class="msa-detailer-comment">' +
+        "<h4>Comment</h4>" +
+        "<p>" +
+        comment +
+        "</p>" +
+        "</div>";
 
       //Alle ting som skal gøres hver runde, fx id++ (popoverID)
+      msaDetails.appendChild(textContainer);
+      msaDetails.innerHTML +=
+        '<button class="msaDetailsButton" popovertarget="msaDetails' +
+        popoverID +
+        '" popovertargetaction="hide">Close</button>';
       msaContainer.popoverTargetElement = msaDetails;
       popoverID++;
       document.body.appendChild(msaDetails);
