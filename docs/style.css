@@ -242,6 +242,9 @@ footer a:hover {
   text-align: center;
   font-size: clamp(0.7rem, 0.8vw, 1rem);
   padding-top: 7px;
+  border-top: 1px solid var(--border-color);
+  width: fit-content;
+  justify-self: center;
 }
 
 #footerTitle {

@@ -141,7 +141,7 @@ const footerHTML = `
     </ul>
   </section>
   </div>
-  <p id="copyRight">&copy; 2026 | Lucas, Christian, Alex, Martin | Semesterprojekt, VIA University College</p>
+  <p id="copyRight">&copy; 2026 | Lucas, Christian, Alex, Martin | Semesterprojekt, VIA UC Horsens</p>
   </footer>
   `;
 
