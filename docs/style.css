@@ -333,7 +333,7 @@ footer a:hover {
 }
 footer section p {
   font-size: clamp(0.7rem, 1vw, 0.8rem);
-  width: 400px;
+  width: 80%;
   justify-self: center;
 }
 
