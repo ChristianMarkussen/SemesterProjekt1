@@ -239,6 +239,7 @@ html {
   margin: auto;
   flex-wrap: wrap;
   width: 100%;
+  background-color: var(--box-background-color);
 }
 
 .domain-section2 ul li {
@@ -257,8 +258,6 @@ html {
 }
 
 /* OVERSIGT */
-
-
 
 #msaContainer {
   display: grid;
@@ -725,11 +724,13 @@ footer section p {
   margin-block: 15px;
   border: 2px solid var(--text-color);
   box-shadow: 1px 1px var(--text-color);
-  transition: transform ease 0.3s, box-shadow 0.3s ease;
+  transition:
+    transform ease 0.3s,
+    box-shadow 0.3s ease;
 }
 
 .downloadButton:visited {
-  color: var(--text-color)
+  color: var(--text-color);
 }
 
 .downloadButton:hover {
