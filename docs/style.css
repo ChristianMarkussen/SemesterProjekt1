@@ -723,9 +723,15 @@ footer section p {
   margin-block: 15px;
   border: 2px solid var(--text-color);
   box-shadow: 1px 1px var(--text-color);
-  transition: ease 0.3s;
+  transition: transform ease 0.3s, box-shadow 0.3s ease;
 }
 
-.domain-button:visited {
+.downloadButton:visited {
   color: var(--text-color)
+}
+
+.downloadButton:hover {
+  box-shadow: 0 5px 10px var(--accent-color);
+  background-color: var(--accent-color);
+  transform: translateY(-4px);
 }
