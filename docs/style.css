@@ -130,7 +130,6 @@ html {
 .contact-div-top {
   font-weight: bold;
   font-size: clamp(0.9rem, 5cqw, 1.3rem);
-  white-space: nowrap;
   text-align: center;
   margin: 0;
 }
@@ -155,8 +154,9 @@ html {
   border-radius: 10px;
   padding: 20px;
   width: 100%;
-  height: 120px;
+  min-height: fit-content;
   background-color: #efede9;
+  line-height: 1.5;
 }
 .aboutUsBox h3 {
   padding-bottom: 8px;
@@ -245,6 +245,8 @@ html {
 }
 
 /* OVERSIGT */
+
+
 
 #msaContainer {
   display: grid;
