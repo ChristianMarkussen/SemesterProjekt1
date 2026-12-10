@@ -34,6 +34,67 @@ html {
   background-color: var(--background-color);
 }
 
+/*FORSIDE*/
+.forside-knap {
+  margin-right: 15px;
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.forside-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  margin: 30px 5%;
+  line-height: 1.8;
+  gap: 30px;
+}
+.forside-section-div::before {
+  content: "";
+  display: block;
+  min-width: 180px;
+  width: 25%;
+  height: 3px;
+  background-color: var(--accent-color);
+  margin: 10px 0;
+}
+
+.forside-section ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  margin: auto;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.forside-section ul li {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 15px;
+  border: 1px solid;
+  padding: 15px;
+  border-radius: 10px;
+  min-width: 180px;
+  flex: 1;
+  background-color: var(--box-background-color);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.forside-section ul li:hover {
+  box-shadow: 0 5px 10px var(--accent-color);
+  transform: translateY(-8px);
+}
+.forside-section a {
+  text-decoration: none;
+  color: var(--accent-color);
+}
+.forside-section a:hover {
+  text-decoration: underline;
+}
+
+/*KONTAKT SIDE*/
 .contact-intro::before {
   content: "";
   display: block;
@@ -239,7 +300,6 @@ html {
   margin: auto;
   flex-wrap: wrap;
   width: 100%;
-  background-color: var(--box-background-color);
 }
 
 .domain-section2 ul li {
@@ -251,6 +311,7 @@ html {
   border-radius: 10px;
   flex: 1;
   min-width: 180px;
+  background-color: var(--box-background-color);
 }
 
 .domain-section2 ul li img {
@@ -650,6 +711,50 @@ footer section p {
   justify-self: center;
 }
 
+.indhold::before {
+  content: "";
+  display: block;
+  min-width: 180px;
+  width: 25%;
+  height: 3px;
+  background-color: var(--accent-color);
+  margin: 10px 0;
+}
+
+.indhold {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 20px 5%;
+  line-height: 1.5;
+}
+
+.downloadButton {
+  color: var(--text-color);
+  text-decoration: none;
+  display: inline-block;
+  padding: 10px;
+  background-color: var(--accent-color);
+  width: fit-content;
+  border-radius: 2rem;
+  margin-block: 15px;
+  border: 2px solid var(--text-color);
+  box-shadow: 1px 1px var(--text-color);
+  transition:
+    transform ease 0.3s,
+    box-shadow 0.3s ease;
+}
+
+.downloadButton:visited {
+  color: var(--text-color);
+}
+
+.downloadButton:hover {
+  box-shadow: 0 5px 10px var(--accent-color);
+  background-color: var(--accent-color);
+  transform: translateY(-4px);
+}
+
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -693,48 +798,4 @@ footer section p {
     width: 90%;
     margin-left: auto;
   }
-}
-
-.indhold::before {
-  content: "";
-  display: block;
-  min-width: 180px;
-  width: 25%;
-  height: 3px;
-  background-color: var(--accent-color);
-  margin: 10px 0;
-}
-
-.indhold {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-  margin: 20px 5%;
-  line-height: 1.5;
-}
-
-.downloadButton {
-  color: var(--text-color);
-  text-decoration: none;
-  display: inline-block;
-  padding: 10px;
-  background-color: var(--accent-color);
-  width: fit-content;
-  border-radius: 2rem;
-  margin-block: 15px;
-  border: 2px solid var(--text-color);
-  box-shadow: 1px 1px var(--text-color);
-  transition:
-    transform ease 0.3s,
-    box-shadow 0.3s ease;
-}
-
-.downloadButton:visited {
-  color: var(--text-color);
-}
-
-.downloadButton:hover {
-  box-shadow: 0 5px 10px var(--accent-color);
-  background-color: var(--accent-color);
-  transform: translateY(-4px);
 }
