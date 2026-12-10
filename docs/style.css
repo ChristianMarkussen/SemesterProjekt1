@@ -705,11 +705,21 @@ footer section p {
 }
 
 .indhold {
-  width: 25%;
-  height: 3px;
   display: grid;
   grid-template-columns: 1fr;
   gap: 10px;
-  margin: 40px 5%;
+  margin: 20px 5%;
   line-height: 1.5;
+}
+
+.downloadButton {
+  display: inline-block;
+  padding: 10px;
+  background-color: var(--accent-color);
+  width: fit-content;
+  border-radius: 2rem;
+  margin-block: 15px;
+  border: 2px solid var(--text-color);
+  box-shadow: 1px 1px var(--text-color);
+  transition: ease 0.3s;
 }
