@@ -261,7 +261,7 @@ const footerHTML = `
     <li><a href="index.html">Forside</a></li>
     <li><a href="domaenet.html">Om domænet</a></li>
     <li><a href="oversigt.html">Indhold</a></li>
-    <li><a href="vejledning.html">Brugervejledning</a></li>
+    <li><a href="vejledning.html">Brugermanual</a></li>
     <li><a href="kontakt.html">Kontakt</a></li>
     </ul>
   </section>
