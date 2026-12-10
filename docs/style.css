@@ -23,6 +23,7 @@ body {
   display: flex;
   flex-direction: column;
 }
+
 main {
   flex: 1;
   border-bottom: 1px solid var(--border-color);
@@ -54,6 +55,7 @@ html {
   gap: 20px;
   margin: 40px 5%;
 }
+
 .contact-section div {
   container-type: inline-size;
   background-color: #efede9;
@@ -68,12 +70,15 @@ html {
 .contact-section div:nth-child(1) {
   animation-delay: 0.2s;
 }
+
 .contact-section div:nth-child(2) {
   animation-delay: 0.4s;
 }
+
 .contact-section div:nth-child(3) {
   animation-delay: 0.6s;
 }
+
 .contact-section div:nth-child(4) {
   animation-delay: 0.8s;
 }
@@ -105,6 +110,7 @@ html {
 .contact-section div ul li a {
   color: var(--text-color);
 }
+
 .contact-section div ul li a:hover {
   color: var(--accent-color);
 }
@@ -117,6 +123,7 @@ html {
   aspect-ratio: 1/1;
   border: 2px solid var(--text-color);
 }
+
 .contact-div-top::after {
   content: "";
   display: block;
@@ -149,6 +156,7 @@ html {
   justify-self: center;
   margin-bottom: 25px;
 }
+
 .aboutUsBox {
   border: 1px solid var(--border-color);
   border-radius: 10px;
@@ -157,6 +165,7 @@ html {
   height: 120px;
   background-color: #efede9;
 }
+
 .aboutUsBox h3 {
   padding-bottom: 8px;
 }
@@ -243,7 +252,8 @@ html {
   border-radius: 18px;
   corner-shape: superellipse(1.5);
 
-  width: clamp(100px, 60%, 3000px); /*min, prefered, max*/
+  width: clamp(100px, 60%, 3000px);
+  /*min, prefered, max*/
   height: fit-content;
 }
 
@@ -292,11 +302,13 @@ msa-detailer-container {
 .ratingBar span {
   height: 5px;
   border-radius: 3px;
-  background: #e0d9ce; /* empty segment */
+  background: #e0d9ce;
+  /* empty segment */
 }
 
 .ratingBar span.filled {
-  background: #e8704f; /* filled segment (orange) */
+  background: #e8704f;
+  /* filled segment (orange) */
 }
 
 /*NAVIGATION*/
@@ -355,6 +367,7 @@ footer {
   line-height: 1.5;
   margin-inline: 5%;
 }
+
 footer ul {
   display: grid;
   grid-template-columns: repeat(2, auto);
@@ -392,6 +405,7 @@ footer a:hover {
   padding-bottom: 5px;
   letter-spacing: 2px;
 }
+
 footer section p {
   font-size: clamp(0.7rem, 1vw, 0.8rem);
   width: 80%;
@@ -413,6 +427,7 @@ footer section p {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
   }
+
   #footerContainer {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -423,10 +438,32 @@ footer section p {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
   }
+
   footer ul {
     display: flex;
   }
+
   .aboutUsBoxSection {
     grid-template-columns: repeat(3, 1fr);
   }
+}
+
+.indhold::before {
+  content: "";
+  display: block;
+  min-width: 180px;
+  width: 25%;
+  height: 3px;
+  background-color: var(--accent-color);
+  margin: 10px 0;
+}
+
+.indhold {
+  width: 25%;
+  height: 3px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 40px 5%;
+  line-height: 1.5;
 }
