@@ -779,7 +779,249 @@
       "actors": [],
       "watchStatus": "hasWatched",
       "classType": "Series"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 20,
+          "episodes": 1180
+        }
+      ],
+      "title": "One Piece",
+      "rating": 10,
+      "description": "One Piece is a long-running Japanese adventure manga and anime created by Eiichiro Oda that follows Monkey D. Luffy and his crew, the Straw Hat Pirates, as they sail across a vast ocean.",
+      "comment": "Bedste Serie Ever",
+      "releaseYear": 1997,
+      "favorite": true,
+      "isPinned": false,
+      "dateAdded": "2026-12-09",
+      "directors": [
+        {
+          "name": "Eiichiro Oda"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Comedy",
+        "Fantasy",
+        "Thriller",
+        "Adventure",
+        "Animation",
+        "Political",
+        "Dystopian"
+      ],
+      "actors": [
+        {
+          "name": "Mayumi Tanaka",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Akemi Okamura",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Kazuya Nakai",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Hiroaki Hirata",
+          "actorType": "voiceActor"
+        }
+      ],
+      "watchStatus": "wantToWatch",
+      "classType": "Anime"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 20,
+          "episodes": 35
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 20,
+          "episodes": 48
+        },
+        {
+          "seasonNumber": 3,
+          "avgRunTime": 20,
+          "episodes": 48
+        },
+        {
+          "seasonNumber": 4,
+          "avgRunTime": 20,
+          "episodes": 48
+        },
+        {
+          "seasonNumber": 5,
+          "avgRunTime": 20,
+          "episodes": 41
+        }
+      ],
+      "title": "Naruto",
+      "rating": 9,
+      "description": "an outcast young ninja who dreams of becoming the Hokage—the leader and strongest ninja of his village.",
+      "comment": "the character growth, emotional moments, and fight choreography... perfect",
+      "releaseYear": 1999,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-09",
+      "productionStudio": {
+        "name": "Studio Pierrot"
+      },
+      "directors": [
+        {
+          "name": "Masashi Kishimoto"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Drama",
+        "Comedy",
+        "Fantasy",
+        "Thriller",
+        "Animation",
+        "Political"
+      ],
+      "actors": [
+        {
+          "name": "Junko Takeuchi",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Noriaki Sugiyana",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Chie Nakamura",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Kazuhiki Inoue",
+          "actorType": "voiceActor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Anime"
+    },
+    {
+      "seasons": [
+        {
+          "seasonNumber": 1,
+          "avgRunTime": 20,
+          "episodes": 27
+        },
+        {
+          "seasonNumber": 2,
+          "avgRunTime": 20,
+          "episodes": 12
+        },
+        {
+          "seasonNumber": 3,
+          "avgRunTime": 20,
+          "episodes": 22
+        },
+        {
+          "seasonNumber": 4,
+          "avgRunTime": 20,
+          "episodes": 30
+        },
+        {
+          "seasonNumber": 5,
+          "avgRunTime": 144,
+          "episodes": 1
+        }
+      ],
+      "title": "Attack on Titan",
+      "rating": 10,
+      "description": "Aot is a dark fantasy action series about humanity fighting for survival against giant humanoid creatures called Titans.",
+      "comment": "Titans var inspireret af fulde mennesker der ikke har kontrol over deres krop",
+      "releaseYear": 2009,
+      "favorite": false,
+      "isPinned": false,
+      "dateAdded": "2026-12-09",
+      "productionStudio": {
+        "name": "Wit Studio"
+      },
+      "directors": [
+        {
+          "name": "Hajime Isayama"
+        }
+      ],
+      "genres": [
+        "Action",
+        "Fantasy",
+        "Thriller",
+        "War",
+        "Animation",
+        "Political",
+        "Dystopian"
+      ],
+      "actors": [
+        {
+          "name": "Yuki Kaji",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Yui Ishikawa",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Marina Inoue",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Hiroshi Kamiya",
+          "actorType": "voiceActor"
+        },
+        {
+          "name": "Daisuke Ono",
+          "actorType": "voiceActor"
+        }
+      ],
+      "watchStatus": "hasWatched",
+      "classType": "Anime"
     }
   ],
-  "userLists": []
+  "userLists": [
+    {
+      "name": "Jule stemning",
+      "msaIndexes": [
+        10,
+        6,
+        14,
+        1
+      ]
+    },
+    {
+      "name": "Date Night",
+      "msaIndexes": [
+        0,
+        2,
+        4,
+        6,
+        19,
+        21,
+        11,
+        9,
+        8
+      ]
+    },
+    {
+      "name": "Klassikere",
+      "msaIndexes": [
+        0,
+        1,
+        2,
+        9,
+        10,
+        16,
+        19,
+        20,
+        21
+      ]
+    }
+  ]
 }
