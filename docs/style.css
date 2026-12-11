@@ -340,6 +340,7 @@ html {
   transition:
     transform 0.3s ease,
     box-shadow 0.3s ease;
+  color: var(--text-color);
 }
 
 .msaContainer:hover {
@@ -360,6 +361,11 @@ html {
   font-size: clamp(0.5rem, 1.5rem, 2.5rem);
   margin-block: 1rem;
   padding: 0.5rem;
+  color: var(--text-color);
+}
+
+.msaContainer p {
+  color: var(--text-color);
 }
 
 .msaContainer .favoriteImg {
@@ -661,7 +667,6 @@ nav ul {
 }
 
 footer {
-  background-color: var(--background-color);
   padding: 10px;
   line-height: 1.5;
   margin-inline: 5%;
