@@ -27,7 +27,7 @@ fetch("data.json")
       const rating = document.createElement("li");
       const time = document.createElement("li");
 
-      rating.innerHTML += '<img src="pictures/ratingOrange.png" class="icon">'; //Tilføjer icon
+      rating.innerHTML += '<img src="pictures/rangeOrange.png" class="icon">'; //Tilføjer icon
       rating.innerHTML += "<p><strong>" + msa.rating + "</strong>/10</p>"; //Tilføjer rating nummer
 
       //Beregner længden af Movie ala - 1h 30m
@@ -61,13 +61,80 @@ fetch("data.json")
       msaDetails.popover = "auto";
       msaDetails.id = "msaDetails" + popoverID;
 
+      let watchStatus = "";
+      if (msa.watchStatus == "hasWatched") {
+        watchStatus = "Watched";
+      } else if (msa.watchStatus == "wantToWatch") {
+        watchStatus = "Want to Watch";
+      } else {
+        watchStatus = "No Status";
+      }
+
+      msaDetails.innerHTML +=
+        "<h3>" + msa.classType + "</h3><h3>" + watchStatus + "</h3>"; //Sætter Movie & Watch Status
       msaDetails.appendChild(document.createElement("h2")).textContent =
         msa.title;
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        msa.rating + "/10";
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        msa.classType;
+
+      /*RATING BAR*/
+      let ratingBar =
+        '<div class="ratingBar" role="img" aria-label="Rating ' +
+        msa.rating +
+        ' out of 10">';
+      for (let i = 0; i < 10; i++) {
+        if (i < msa.rating) {
+          ratingBar += '<span class="filled"></span>';
+        } else {
+          ratingBar += "<span></span>";
+        }
+      }
+      ratingBar += "</div>";
+
+      /*RUNTIME ELLER EPISODER*/
+      let lengthLabel = "";
+      let lengthValue = "";
+      if (msa.classType == "Movie") {
+        lengthLabel = "Runtime";
+        lengthValue = length; // bruger "length" fra linje 36, fx "2h 49m"
+      } else {
+        lengthLabel = "Episodes";
+        let episodeTotal = 0;
+        for (const season of msa.seasons) {
+          episodeTotal += season.episodes;
+        }
+        lengthValue = episodeTotal + " episodes";
+      }
+
+      /*DETAIL BOKSE: Rating, Runtime/Episodes, Genre*/
+      const detailBoxContainer = document.createElement("div");
+      detailBoxContainer.classList.add("msa-detailer-container");
+      detailBoxContainer.innerHTML =
+        '<div class="msa-detailer-box">' +
+        "<h4>Rating</h4>" +
+        "<p><strong>" +
+        msa.rating +
+        "</strong>/10</p>" +
+        ratingBar +
+        "</div>" +
+        '<div class="msa-detailer-box">' +
+        "<h4>" +
+        lengthLabel +
+        "</h4>" +
+        "<p><strong>" +
+        lengthValue +
+        "</strong></p>" +
+        "</div>" +
+        '<div class="msa-detailer-box">' +
+        "<h4>Genre</h4>" +
+        "<p><strong>" +
+        msa.genres.join(", ").replaceAll("_", " ") +
+        "</strong></p>" +
+        "</div>";
+
+      msaDetails.appendChild(detailBoxContainer);
+
+      //Favorite
       const favorite = document.createElement("img");
+      favorite.classList.add("favoriteImg");
       if (msa.favorite) {
         favorite.src = "pictures/starred.png";
       } else {
@@ -75,56 +142,84 @@ fetch("data.json")
       }
       msaDetails.appendChild(favorite);
 
-      /*DIRECTORS*/
+      /*DIRECTOR & CAST*/
       let directors = "";
       for (const director of msa.directors) {
         directors += director.name + ", ";
       }
-      directors = directors.slice(0, -2); // Tager alt fra 0 -> -2, som er alt fra start til anden sidste, hvilket tager alt optil sidste komma
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        directors;
+      directors = directors.slice(0, -2); // Fjerner det sidste komma
 
-      /*Genre*/
-      msaDetails.appendChild(document.createElement("p")).textContent =
-        msa.genres.join(", ");
+      let directorLabel = "";
+      if (msa.directors.length == 1) {
+        directorLabel = "Director";
+      } else {
+        directorLabel = "Directors";
+      }
 
-      /*Actors*/
-      let actors = "";
+      let castList = "";
       for (const actor of msa.actors) {
-        actorType = actor.actorType === "Actor" ? "Actor" : "Voice Actor"; //hvis actorType er Actor så "Actor ellers Voice Actor"
-
-        actors += actor.name + ", " + actorType + " - ";
+        let actorType = actor.actorType === "Actor" ? "Actor" : "Voice Actor"; //hvis actorType er Actor så "Actor ellers Voice Actor"
+        castList +=
+          '<span class="msa-detailer-actor">' +
+          actor.name +
+          " <small>" +
+          actorType +
+          "</small></span>";
       }
-      actors = actors.slice(0, -2); // Tager alt fra 0 -> -2, som er alt fra start til anden sidste, hvilket tager alt optil sidste komma
-      msaDetails.appendChild(document.createElement("p")).textContent = actors;
 
-      /*RUNTIME / LENGTH*/
-      if (msa.runtime == null) {
-        if (msa.seasons.length == 1) {
-          msaDetails.appendChild(document.createElement("p")).textContent =
-            msa.seasons.length + " Season";
-        } else {
-          msaDetails.appendChild(document.createElement("p")).textContent =
-            msa.seasons.length + " Seasons";
-        }
+      const infoContainer = document.createElement("div");
+      infoContainer.classList.add("msa-detailer-info");
+      infoContainer.innerHTML =
+        "<h4>" +
+        directorLabel +
+        "</h4>" +
+        "<p>" +
+        directors +
+        "</p>" +
+        "<h4>Cast</h4>" +
+        '<div class="msa-detailer-cast">' +
+        castList +
+        "</div>";
+
+      msaDetails.appendChild(infoContainer);
+
+      /*DESCRIPTION & COMMENT*/
+      let comment = "";
+      if (msa.comment) {
+        comment = msa.comment;
       } else {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          length;
+        comment = "No comment yet";
       }
 
-      /*WATCH STATUS*/
-      if (msa.watchStatus === "hasWatched") {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          "Watched";
-      } else if (msa.watchStatus === "wantToWatch") {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          "Want to Watch";
+      let description = "";
+      if (msa.description) {
+        description = msa.description;
       } else {
-        msaDetails.appendChild(document.createElement("p")).textContent =
-          "No Status";
+        description = "No description yet";
       }
+
+      const textContainer = document.createElement("div");
+      textContainer.classList.add("msa-detailer-text");
+      textContainer.innerHTML =
+        '<div class="msa-detailer-description">' +
+        "<h4>Description</h4>" +
+        "<p>" +
+        description +
+        "</p>" +
+        "</div>" +
+        '<div class="msa-detailer-comment">' +
+        "<h4>Comment</h4>" +
+        "<p>" +
+        comment +
+        "</p>" +
+        "</div>";
 
       //Alle ting som skal gøres hver runde, fx id++ (popoverID)
+      msaDetails.appendChild(textContainer);
+      msaDetails.innerHTML +=
+        '<button class="msaDetailsButton" popovertarget="msaDetails' +
+        popoverID +
+        '" popovertargetaction="hide">Close</button>';
       msaContainer.popoverTargetElement = msaDetails;
       popoverID++;
       document.body.appendChild(msaDetails);
@@ -166,7 +261,7 @@ const footerHTML = `
     <li><a href="index.html">Forside</a></li>
     <li><a href="domaenet.html">Om domænet</a></li>
     <li><a href="oversigt.html">Indhold</a></li>
-    <li><a href="vejledning.html">Brugervejledning</a></li>
+    <li><a href="vejledning.html">Brugermanual</a></li>
     <li><a href="kontakt.html">Kontakt</a></li>
     </ul>
   </section>
